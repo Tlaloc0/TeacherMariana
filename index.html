@@ -191,7 +191,7 @@ img{display:block;max-width:100%;}
 /* hero portrait card */
 .portrait-card{
   position:absolute;
-  right:40px; top:120px;
+  right:40px; top:280px;
   width:230px;
   background:var(--paper);
   border:1px solid var(--line);
@@ -218,11 +218,7 @@ img{display:block;max-width:100%;}
   width:36px;height:36px;border-radius:50%;
   background:var(--butter);opacity:.7;
 }
-.portrait-frame::after{
-  content:"foto · Mariana";
-  font-family:var(--mono);font-size:10px;color:rgba(28,28,26,.45);
-  letter-spacing:.1em;text-transform:uppercase;
-}
+.portrait-frame::after{ content:""; }
 .portrait-cap{
   display:flex;align-items:center;justify-content:space-between;
   padding:10px 4px 4px;
@@ -1391,7 +1387,7 @@ img{display:block;max-width:100%;}
   <div class="hero-bottom">
     <div>
       <p class="hero-sub">
-        Soy <b>Mariana</b>. Llevo 8 años enseñando inglés en Mazatlán y este es mi método: clases pequeñas, conversación real desde el día uno, y un plan de estudio hecho a tu medida. <b>Sin libros aburridos. Sin años perdidos.</b>
+        Soy <b>Mariana</b>. Llevo 10 años enseñando inglés en Mazatlán y este es mi método: clases pequeñas, conversación real desde el día uno, y un plan de estudio hecho a tu medida. <b>Sin libros aburridos. Sin años perdidos.</b>
       </p>
       <div class="hero-cta-row">
         <button class="btn btn-dark btn-lg" onclick="scrollTo2('#test')">
@@ -1419,7 +1415,9 @@ img{display:block;max-width:100%;}
 
   <!-- portrait floating card -->
   <div class="portrait-card" aria-hidden="true">
-    <div class="portrait-frame"></div>
+    <div class="portrait-frame">
+      <img src="https://lh3.googleusercontent.com/d/1epbXjIT2aTiYiJ4y8ye0Zojj3S_9oE5p" alt="Mariana H." style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:12px;">
+    </div>
     <div class="portrait-cap">
       <div>
         <div class="portrait-cap-name">Mariana H.</div>
@@ -1545,7 +1543,7 @@ img{display:block;max-width:100%;}
         <div class="bio-av">M</div>
         <div>
           <div class="bio-name">Mariana Hernandez</div>
-          <div class="bio-role">CELTA · TEFL · 8 años</div>
+          <div class="bio-role">CELTA · TEFL · 10 años</div>
         </div>
       </div>
       <p class="bio-quote"><span class="q">“</span>Mi trabajo no es enseñarte inglés. Es darte la confianza de usarlo desde el primer día — incluso cuando todavía te equivocas.”</p>
@@ -1929,6 +1927,20 @@ img{display:block;max-width:100%;}
 </footer>
 
 <!-- ══════════════════════════════════════════════════ PORTAL ALUMNO -->
+<!-- ══ PORTAL: acceso pendiente / bloqueado ══ -->
+<section class="portal" id="portal-pending" aria-hidden="true">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:40px 24px;text-align:center;gap:20px;">
+    <div id="pendingIcon" style="font-size:48px;">⏳</div>
+    <h2 style="font-family:var(--serif);font-size:32px;letter-spacing:-.02em;" id="pendingTitle">Acceso <em>pendiente</em></h2>
+    <p style="font-size:15px;color:var(--muted);max-width:380px;line-height:1.6;" id="pendingMsg">Tu cuenta está siendo revisada. Mariana te confirmará el acceso por WhatsApp muy pronto.</p>
+    <a id="pendingWa" href="#" target="_blank" rel="noopener"
+       class="btn btn-sage btn-lg" style="text-decoration:none;margin-top:8px;">
+      Escribirle a Mariana
+    </a>
+    <button class="actbtn" style="margin-top:4px;font-size:12px;color:var(--muted);" onclick="auth.signOut();closePending();">Cerrar sesión</button>
+  </div>
+</section>
+
 <section class="portal" id="portal-alumno" aria-hidden="true">
   <nav class="portal-nav">
     <div class="portal-brand">
@@ -1938,9 +1950,8 @@ img{display:block;max-width:100%;}
     <div class="pp-tabs">
       <button class="pp-tab active" onclick="portalTab('alumno','inicio',this)">Inicio</button>
       <button class="pp-tab" onclick="portalTab('alumno','material',this)">Material</button>
-      <button class="pp-tab" onclick="portalTab('alumno','tareas',this)">Tareas</button>
       <button class="pp-tab" onclick="portalTab('alumno','califs',this)">Calificaciones</button>
-      <button class="pp-tab" onclick="portalTab('alumno','mensajes',this)">Mensajes <span class="pp-badge">1</span></button>
+      <button class="pp-tab" onclick="portalTab('alumno','mensajes',this);_clearAMsgBadge()">Mensajes <span class="pp-badge" id="aBadgeMensajes" style="display:none;">0</span></button>
     </div>
     <div class="portal-user">
       <div class="portal-av" id="aPortalAv">?</div>
@@ -1959,87 +1970,58 @@ img{display:block;max-width:100%;}
     <!-- ALUMNO · INICIO -->
     <div class="pp-panel active" id="alumno-inicio">
       <div class="pp-head">
-        <h1>Hola, <em>Juan</em>.</h1>
-        <p>Llevas 3 semanas seguidas sin faltar. Sigue así — vas perfecto.</p>
+        <h1>Hola, <em id="aGreetName">…</em>.</h1>
+        <p>Bienvenid@ a tu portal — aquí puedes ver tus clases, material y calificaciones.</p>
       </div>
 
       <div class="welcome">
         <div>
           <h2 class="welcome-h">Tu progreso del <em>ciclo</em></h2>
-          <p class="welcome-sub">Express Pro B1 · con Mariana H.</p>
+          <p class="welcome-sub" id="aWelcomeSub">cargando…</p>
         </div>
         <div class="ring-wrap">
           <svg width="100" height="100" viewBox="0 0 100 100">
             <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(245,239,228,.12)" stroke-width="7"/>
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#d9b85f" stroke-width="7" stroke-linecap="round"
-              stroke-dasharray="264" stroke-dashoffset="79"/>
+            <circle id="aRingFill" cx="50" cy="50" r="42" fill="none" stroke="#d9b85f" stroke-width="7" stroke-linecap="round"
+              stroke-dasharray="264" stroke-dashoffset="264"/>
           </svg>
-          <div class="ring-text">70%<small>avance</small></div>
+          <div class="ring-text"><span id="aRingPct">0%</span><small>avance</small></div>
         </div>
       </div>
 
       <div class="pstats">
-        <div class="pstat"><div class="pstat-l">Asistencia</div><div class="pstat-v sage">42<span style="font-size:.5em;color:var(--muted);">/60</span></div><div class="pstat-s">clases este ciclo</div></div>
-        <div class="pstat"><div class="pstat-l">Promedio</div><div class="pstat-v">9.2</div><div class="pstat-s">general · todas las áreas</div></div>
-        <div class="pstat"><div class="pstat-l">Racha activa</div><div class="pstat-v terra">21</div><div class="pstat-s">días sin faltar</div></div>
-        <div class="pstat"><div class="pstat-l">Tareas</div><div class="pstat-v butter">2</div><div class="pstat-s">por entregar esta semana</div></div>
+        <div class="pstat"><div class="pstat-l">Asistencia</div><div class="pstat-v sage" id="aStatAsist">—</div><div class="pstat-s" id="aStatAsistSub">clases este ciclo</div></div>
+        <div class="pstat"><div class="pstat-l">Promedio</div><div class="pstat-v" id="aStatProm">—</div><div class="pstat-s">general · todas las áreas</div></div>
+        <div class="pstat"><div class="pstat-l">Racha activa</div><div class="pstat-v terra" id="aStatRacha">—</div><div class="pstat-s">días sin faltar</div></div>
       </div>
 
-      <div class="next-class">
-        <div>
-          <h4>Próxima clase · Express Pro B1</h4>
-          <p>Lunes 19 de mayo · 15:00 – 16:30 · presencial · Mariana H.</p>
+      <div class="next-class" id="aNextClass">
+        <div style="flex:1;min-width:0;">
+          <h4 id="aNextTitle">Cargando próxima clase…</h4>
+          <p id="aNextInfo" style="margin-top:4px;"></p>
+          <a id="aNextMeet" href="#" target="_blank" rel="noopener"
+             style="display:none;margin-top:10px;background:var(--sage);color:var(--paper);
+                    font-size:13px;font-weight:600;padding:8px 16px;border-radius:999px;
+                    text-decoration:none;display:inline-flex;align-items:center;gap:6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11l-4 4z"/></svg>
+            Entrar al Meet
+          </a>
         </div>
-        <div class="countdown">02:14:30<small>tiempo restante</small></div>
+        <div class="countdown" id="aCountdown" style="display:none;">—<small>tiempo restante</small></div>
       </div>
 
-      <div class="pg2">
-        <div class="pcard">
-          <div class="pcard-h"><h3>Actividad reciente</h3></div>
-          <div class="pcard-b">
-            <div class="feed">
-              <div class="feed-item">
-                <div class="feed-dot">✓</div>
-                <div>Tarea <strong>Unit 4 — Reading</strong> entregada</div>
-                <time>hace 2 d</time>
-              </div>
-              <div class="feed-item">
-                <div class="feed-dot">m</div>
-                <div>Material nuevo: <strong>Grammar Pack B1 vol.3</strong></div>
-                <time>hace 3 d</time>
-              </div>
-              <div class="feed-item">
-                <div class="feed-dot">c</div>
-                <div>Mensaje de <strong>Mariana H.</strong>: “Muy buen trabajo en el parcial…”</div>
-                <time>hace 5 d</time>
-              </div>
-              <div class="feed-item">
-                <div class="feed-dot">★</div>
-                <div>Subiste 0.4 en <strong>Speaking</strong> respecto al parcial pasado</div>
-                <time>hace 1 sem</time>
-              </div>
-            </div>
+      <div class=”pg2”>
+        <div class=”pcard”>
+          <div class=”pcard-h”><h3>Actividad reciente</h3></div>
+          <div class=”pcard-b” id=”aFeedList”>
+            <p style=”color:var(--muted);font-size:13px;text-align:center;padding:16px;”>cargando…</p>
           </div>
         </div>
 
-        <div class="pcard">
-          <div class="pcard-h"><h3>Recordatorios</h3></div>
-          <div class="pcard-b">
-            <div class="task">
-              <div class="task-check" onclick="this.parentElement.classList.toggle('done')">✓</div>
-              <div class="task-info"><div class="task-title">Repasar conditionals tipo 1 y 2</div><div class="task-meta">Sugerido por Mariana · 20 min</div></div>
-              <span class="task-due">hoy</span>
-            </div>
-            <div class="task">
-              <div class="task-check" onclick="this.parentElement.classList.toggle('done')">✓</div>
-              <div class="task-info"><div class="task-title">Listening drill — accents británicos</div><div class="task-meta">Pack disponible en Material</div></div>
-              <span class="task-due">esta sem</span>
-            </div>
-            <div class="task">
-              <div class="task-check" onclick="this.parentElement.classList.toggle('done')">✓</div>
-              <div class="task-info"><div class="task-title">Pagar mensualidad de mayo</div><div class="task-meta">Vence el 20 de mayo</div></div>
-              <span class="task-due urgent">4 días</span>
-            </div>
+        <div class=”pcard”>
+          <div class=”pcard-h”><h3>Recordatorios</h3></div>
+          <div class=”pcard-b” id=”aReminderList”>
+            <p style=”color:var(--muted);font-size:13px;text-align:center;padding:16px;”>cargando…</p>
           </div>
         </div>
       </div>
@@ -2062,35 +2044,6 @@ img{display:block;max-width:100%;}
     </div>
 
     <!-- ALUMNO · TAREAS -->
-    <div class="pp-panel" id="alumno-tareas">
-      <div class="pp-head">
-        <h1>Mis <em>tareas</em></h1>
-        <p>Marca como completadas conforme las vayas entregando.</p>
-      </div>
-      <div>
-        <div class="task">
-          <div class="task-check done-init" onclick="this.parentElement.classList.toggle('done')">✓</div>
-          <div class="task-info"><div class="task-title">Reading Comprehension — Unit 5</div><div class="task-meta">Express Pro B1 · 30 min estimados</div></div>
-          <span class="task-due urgent">mañana</span>
-        </div>
-        <div class="task">
-          <div class="task-check" onclick="this.parentElement.classList.toggle('done')">✓</div>
-          <div class="task-info"><div class="task-title">Writing — A formal complaint</div><div class="task-meta">200 palabras · entregar por portal</div></div>
-          <span class="task-due">22 may</span>
-        </div>
-        <div class="task done">
-          <div class="task-check" onclick="this.parentElement.classList.toggle('done')">✓</div>
-          <div class="task-info"><div class="task-title">Vocabulary Quiz — Unit 4</div><div class="task-meta">Calificación: 10 / 10 · entregada</div></div>
-          <span class="task-due">entregada</span>
-        </div>
-        <div class="task done">
-          <div class="task-check" onclick="this.parentElement.classList.toggle('done')">✓</div>
-          <div class="task-info"><div class="task-title">Speaking practice — past tense</div><div class="task-meta">Audio grabado · 2 min 14 s</div></div>
-          <span class="task-due">entregada</span>
-        </div>
-      </div>
-    </div>
-
     <!-- ALUMNO · CALIFICACIONES -->
     <div class="pp-panel" id="alumno-califs">
       <div class="pp-head">
@@ -2152,9 +2105,8 @@ img{display:block;max-width:100%;}
       <button class="pp-tab active" onclick="portalTab('maestro','inicio',this)">Dashboard</button>
       <button class="pp-tab" onclick="portalTab('maestro','alumnos',this)">Alumnos</button>
       <button class="pp-tab" onclick="portalTab('maestro','agenda',this)">Agenda</button>
-      <button class="pp-tab" onclick="portalTab('maestro','tareas',this)">Tareas <span class="pp-badge">5</span></button>
       <button class="pp-tab" onclick="portalTab('maestro','califs',this)">Calificaciones</button>
-      <button class="pp-tab" onclick="portalTab('maestro','mensajes',this)">Mensajes <span class="pp-badge">3</span></button>
+      <button class="pp-tab" onclick="portalTab('maestro','mensajes',this)">Mensajes <span class="pp-badge" id="mBadgeMensajes" style="display:none;">0</span></button>
     </div>
     <div class="portal-user">
       <div class="portal-av teacher" id="mPortalAv">M</div>
@@ -2173,63 +2125,48 @@ img{display:block;max-width:100%;}
     <!-- MAESTRO · DASHBOARD -->
     <div class="pp-panel active" id="maestro-inicio">
       <div class="pp-head">
-        <h1>Buenos días, <em>Mariana</em>.</h1>
-        <p>Sábado 16 de mayo · 3 clases hoy · 5 tareas sin calificar</p>
+        <h1 id="mDashGreet">Buenos días, <em>Mariana</em>.</h1>
+        <p id="mDashSub">cargando…</p>
       </div>
 
       <div class="pstats">
-        <div class="pstat"><div class="pstat-l">Total alumnos</div><div class="pstat-v sage">8</div><div class="pstat-s">2 grupos activos</div></div>
-        <div class="pstat"><div class="pstat-l">Asistencia prom.</div><div class="pstat-v">88%</div><div class="pstat-s">esta semana</div></div>
-        <div class="pstat"><div class="pstat-l">Clases hoy</div><div class="pstat-v terra">2</div><div class="pstat-s">próxima: 15:00</div></div>
-        <div class="pstat"><div class="pstat-l">Por calificar</div><div class="pstat-v butter">5</div><div class="pstat-s">tareas pendientes</div></div>
+        <div class="pstat"><div class="pstat-l">Total alumnos</div><div class="pstat-v sage" id="mStatAlumnos">—</div><div class="pstat-s" id="mStatAlumnosSub">cargando</div></div>
+        <div class="pstat"><div class="pstat-l">Asistencia prom.</div><div class="pstat-v" id="mStatAsist">—</div><div class="pstat-s">promedio del grupo</div></div>
+        <div class="pstat"><div class="pstat-l">Clases hoy</div><div class="pstat-v terra" id="mStatClasesHoy">—</div><div class="pstat-s" id="mStatClasesHoySub">hoy</div></div>
       </div>
 
       <div class="pg2">
         <div class="pcard">
           <div class="pcard-h"><h3>Clases de hoy</h3><button class="actbtn primary" onclick="openSchedule()">+ nueva clase</button></div>
-          <div class="pcard-b">
-            <div class="class-card" style="margin-bottom:10px;border:none;background:var(--cream);">
-              <div class="class-time"><div class="class-time-h">11:00</div><div class="class-time-d">hoy · 90 min</div></div>
-              <div class="class-info"><h4>Conversación B1</h4><p><span>Grupo A · 5 alumnos</span><span>presencial</span></p></div>
-              <div class="class-acts"><button class="actbtn">pase de lista</button></div>
-            </div>
-            <div class="class-card" style="margin-bottom:0;border:none;background:var(--cream);">
-              <div class="class-time"><div class="class-time-h">15:00</div><div class="class-time-d">hoy · 90 min</div></div>
-              <div class="class-info"><h4>Express Pro B2</h4><p><span>Grupo B · 3 alumnos</span><span>presencial</span></p></div>
-              <div class="class-acts"><button class="actbtn">pase de lista</button></div>
-            </div>
+          <div class="pcard-b" id="mTodayClasses">
+            <p style="color:var(--muted);font-size:13px;text-align:center;padding:16px;">cargando…</p>
           </div>
         </div>
 
         <div class="pcard">
           <div class="pcard-h"><h3>Necesitan atención</h3></div>
-          <div class="pcard-b">
-            <div class="attn">
-              <div class="attn-top">
-                <div class="cell-av" style="background:rgba(198,106,78,.18);color:var(--terra);">L</div>
-                <strong>Luis Ramírez</strong>
-                <span class="pill pill-terra">3 faltas</span>
-              </div>
-              <p>No entregó la tarea de la semana pasada. Asistencia 68%.</p>
-              <div class="attn-acts">
-                <button class="actbtn primary">agendar 1·a·1</button>
-                <button class="actbtn">mensaje</button>
-              </div>
-            </div>
-            <div class="attn soft">
-              <div class="attn-top">
-                <div class="cell-av" style="background:rgba(217,184,95,.25);color:#9b8540;">A</div>
-                <strong>Ana Castillo</strong>
-                <span class="pill pill-butter">bajo prom.</span>
-              </div>
-              <p>Promedio 6.8 en las últimas 3 evaluaciones.</p>
-              <div class="attn-acts">
-                <button class="actbtn primary">agendar refuerzo</button>
-                <button class="actbtn">mensaje</button>
-              </div>
-            </div>
+          <div class="pcard-b" id="mAttnList">
+            <p style="color:var(--muted);font-size:13px;text-align:center;padding:16px;">cargando…</p>
           </div>
         </div>
+      </div>
+
+      <!-- Solicitudes de acceso pendientes -->
+      <div class="pcard" id="mSolicitudesCard" style="display:none;margin-bottom:18px;border:1px solid rgba(198,106,78,.3);background:rgba(198,106,78,.04);">
+        <div class="pcard-h">
+          <h3>Solicitudes de acceso <span class="pp-badge" id="mSolicitudesBadge" style="display:inline-block;margin-left:6px;vertical-align:middle;background:var(--terra);">0</span></h3>
+          <span style="font-size:12px;color:var(--muted);">alumnos esperando tu aprobación</span>
+        </div>
+        <div class="pcard-b" id="mSolicitudesList"></div>
+      </div>
+
+      <!-- Reservas pendientes (leads del formulario) -->
+      <div class="pcard" id="mLeadsCard" style="display:none;margin-bottom:18px;">
+        <div class="pcard-h">
+          <h3>Reservas pendientes <span class="pp-badge" id="mLeadsBadge" style="display:inline-block;margin-left:6px;vertical-align:middle;">0</span></h3>
+          <span style="font-size:12px;color:var(--muted);">alguien quiere tomar clase contigo</span>
+        </div>
+        <div class="pcard-b" id="mLeadsList"></div>
       </div>
     </div>
 
@@ -2239,7 +2176,7 @@ img{display:block;max-width:100%;}
       <div class="pcard">
         <div class="pcard-h"><h3>Grupo Express Pro</h3><button class="actbtn primary">+ agendar clase grupal</button></div>
         <table class="ptable">
-          <thead><tr><th>Alumno</th><th>Nivel</th><th>Avance</th><th>Asistencia</th><th>Promedio</th><th></th></tr></thead>
+          <thead><tr><th>Alumno</th><th>Nivel</th><th>Avance</th><th>Asistencia</th><th>Promedio</th><th>Acceso</th><th></th></tr></thead>
           <tbody id="mStudentRows"></tbody>
         </table>
       </div>
@@ -2247,27 +2184,14 @@ img{display:block;max-width:100%;}
 
     <!-- MAESTRO · AGENDA -->
     <div class="pp-panel" id="maestro-agenda">
-      <div class="pp-head"><h1>Agenda · <em>semana</em></h1><p>12 – 18 de mayo · 4 clases programadas</p></div>
+      <div class="pp-head">
+        <h1>Agenda · <em>clases</em></h1>
+        <p id="mAgendaSubhead">cargando…</p>
+      </div>
       <div id="mClassList"></div>
     </div>
 
     <!-- MAESTRO · TAREAS -->
-    <div class="pp-panel" id="maestro-tareas">
-      <div class="pp-head"><h1>Tareas por <em>calificar</em></h1></div>
-      <div class="mat-tabs">
-        <button class="mat-tab active">Todas</button>
-        <button class="mat-tab">Sin entregar</button>
-        <button class="mat-tab">Entregadas</button>
-        <button class="mat-tab">Calificadas</button>
-      </div>
-      <div class="pcard">
-        <table class="ptable">
-          <thead><tr><th>Alumno</th><th>Nivel</th><th>Tarea</th><th>Vence</th><th>Estatus</th><th></th></tr></thead>
-          <tbody id="mTaskRows"></tbody>
-        </table>
-      </div>
-    </div>
-
     <!-- MAESTRO · CALIFICACIONES -->
     <div class="pp-panel" id="maestro-califs">
       <div class="pp-head"><h1>Calificaciones · <em>Parcial 1</em></h1><p>Edita en línea — el alumno ve el cambio al instante.</p></div>
@@ -2323,19 +2247,16 @@ img{display:block;max-width:100%;}
     <!-- ── VISITANTE ── -->
     <div id="formVisitante">
       <h3 class="modal-h">Reserva tu clase <em class="serif italic" style="color:var(--sage);">gratis</em></h3>
-      <p class="modal-sub">Déjame tus datos y te confirmo por WhatsApp en menos de 2 horas (lun a sáb).</p>
+      <p class="modal-sub">Escribe tu nombre y te llevo directo a WhatsApp para acordar el horario.</p>
       <div class="field">
         <label>Nombre</label>
-        <input id="loginName" type="text" placeholder="¿Cómo te llamas?">
+        <input id="loginName" type="text" placeholder="¿Cómo te llamas?" onkeydown="if(event.key==='Enter')doLogin()">
       </div>
-      <div class="field">
-        <label>WhatsApp</label>
-        <input id="loginPhone" type="tel" placeholder="669 ··· ····">
-      </div>
-      <button class="btn btn-dark btn-lg" onclick="doLogin()">
-        Reservar mi clase
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      <button class="btn btn-dark btn-lg" onclick="doLogin()" style="background:#25D366;border-color:#25D366;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.134.558 4.133 1.532 5.863L.057 23.57a.5.5 0 0 0 .613.612l5.757-1.498A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.775-.53-5.338-1.45l-.383-.224-3.975 1.033 1.062-3.86-.247-.394A9.955 9.955 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Escribirle a Mariana
       </button>
+      <p style="text-align:center;font-size:11px;color:var(--muted);margin-top:10px;">Responde en menos de 2 h · lun a sáb</p>
     </div>
 
     <!-- ── PORTAL (alumno / maestro) ── -->
@@ -2396,7 +2317,6 @@ img{display:block;max-width:100%;}
       </div>
     </div>
 
-    <p class="modal-hint">Demo · cualquier dato funciona para entrar al portal</p>
   </div>
 </div>
 
@@ -2463,6 +2383,77 @@ img{display:block;max-width:100%;}
   </div>
 </div>
 
+<!-- MODAL · Detalle alumno (maestro edita stats) -->
+<div class="overlay" id="studentDetailOverlay" onclick="closeStudentDetailOut(event)">
+  <div class="modal" style="width:min(480px,100%);max-height:90vh;overflow-y:auto;">
+    <button class="modal-close" onclick="closeStudentDetail()">✕</button>
+    <div class="modal-eyebrow">Portal · alumno</div>
+    <h3 class="modal-h" id="sdName">Detalle del <em>alumno</em></h3>
+    <p class="modal-sub" id="sdEmail" style="margin-top:-4px;margin-bottom:20px;"></p>
+
+    <div class="field">
+      <label>Curso / descripción</label>
+      <input id="sdCurso" type="text" placeholder="ej. Express Pro B1">
+    </div>
+    <div class="field">
+      <label>Nivel</label>
+      <select id="sdNivel">
+        <option value="A1">A1 – Principiante</option>
+        <option value="A2">A2 – Básico</option>
+        <option value="B1">B1 – Intermedio</option>
+        <option value="B2">B2 – Intermedio alto</option>
+        <option value="C1">C1 – Avanzado</option>
+        <option value="C2">C2 – Maestría</option>
+      </select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="field">
+        <label>Clases asistidas</label>
+        <input id="sdAsistidas" type="number" min="0" placeholder="ej. 14">
+      </div>
+      <div class="field">
+        <label>Clases totales del ciclo</label>
+        <input id="sdTotales" type="number" min="1" placeholder="ej. 20">
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="field">
+        <label>Racha activa (días)</label>
+        <input id="sdRacha" type="number" min="0" placeholder="ej. 7">
+      </div>
+      <div class="field">
+        <label>Tareas pendientes</label>
+        <input id="sdTareas" type="number" min="0" placeholder="ej. 2">
+      </div>
+    </div>
+
+    <p id="sdError" style="display:none;color:var(--terra);font-size:13px;margin-bottom:10px;"></p>
+    <button class="btn btn-sage btn-lg" onclick="saveStudentDetail()">Guardar cambios</button>
+
+    <!-- Recordatorios para este alumno -->
+    <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--line);">
+      <h4 style="font-family:var(--serif);font-size:16px;margin-bottom:14px;">Recordatorios del alumno</h4>
+      <div id="sdRemList" style="margin-bottom:14px;"></div>
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;">
+        <div>
+          <div class="field" style="margin-bottom:8px;">
+            <input id="sdRemTitulo" type="text" placeholder="Ej: Repasar Unit 5 · Condicionales">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <div class="field" style="margin-bottom:0;">
+              <input id="sdRemMeta" type="text" placeholder="Nota (opcional)">
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <input id="sdRemVence" type="text" placeholder="Vence (ej: viernes)">
+            </div>
+          </div>
+        </div>
+        <button class="actbtn primary" onclick="addReminder()" style="height:38px;align-self:end;">+ Agregar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- toast -->
 <div class="toast" id="toast">
   <span style="color:var(--butter);">✓</span>
@@ -2476,6 +2467,9 @@ img{display:block;max-width:100%;}
 
 <script>
 /* ═══════════════════ Firebase init */
+/* ── WhatsApp de Mariana — cambia solo este número ── */
+const MARIANA_WA = '526691792129'; // formato: 52 + 10 dígitos sin espacios
+
 const firebaseConfig = {
   apiKey:            "AIzaSyB3vbvLMANIg8m1gRHu0Oqb97bzPlTOU0o",
   authDomain:        "teacher-mariana.firebaseapp.com",
@@ -2494,12 +2488,48 @@ auth.onAuthStateChanged(async user => {
   if(!user) return;
   try {
     const doc = await db.collection('usuarios').doc(user.uid).get();
-    if(doc.exists){
-      const rol = doc.data().rol;
-      if(rol === 'alumno' || rol === 'maestro') openPortal(rol);
-    }
+    if(doc.exists) _checkAndOpenPortal(doc.data(), user);
   } catch(e){ /* sesión expirada u otro error — ignorar */ }
 });
+
+/* Verificar aprobación antes de abrir el portal */
+function _checkAndOpenPortal(data, user){
+  const rol = data.rol;
+  if(rol === 'maestro'){ openPortal('maestro'); return; }
+  if(rol !== 'alumno') return;
+  if(data.bloqueado){
+    _showPendingScreen('bloqueado'); return;
+  }
+  if(data.aprobado === false){
+    _showPendingScreen('pendiente'); return;
+  }
+  openPortal('alumno');
+}
+
+function _showPendingScreen(estado){
+  const icon  = document.getElementById('pendingIcon');
+  const title = document.getElementById('pendingTitle');
+  const msg   = document.getElementById('pendingMsg');
+  const waBtn = document.getElementById('pendingWa');
+  if(estado === 'bloqueado'){
+    if(icon)  icon.textContent  = '🚫';
+    if(title) title.innerHTML   = 'Acceso <em>restringido</em>';
+    if(msg)   msg.textContent   = 'Tu acceso ha sido suspendido. Escríbele a Mariana para aclarar tu situación.';
+  } else {
+    if(icon)  icon.textContent  = '⏳';
+    if(title) title.innerHTML   = 'Acceso <em>pendiente</em>';
+    if(msg)   msg.textContent   = 'Tu cuenta está siendo revisada. Mariana te confirmará el acceso muy pronto.';
+  }
+  const waMsg = encodeURIComponent('Hola Mariana, me registré en tu portal y estoy esperando la aprobación de acceso.');
+  if(waBtn) waBtn.href = `https://wa.me/${MARIANA_WA}?text=${waMsg}`;
+  document.getElementById('portal-pending').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closePending(){
+  document.getElementById('portal-pending').classList.remove('open');
+  document.body.style.overflow = '';
+}
 
 /* ═══════════════════ Smooth scroll helper */
 function scrollTo2(sel){
@@ -2601,16 +2631,27 @@ function closeLogin(){
 }
 
 function closeLoginOut(e){ if(e.target.id==='loginOverlay') closeLogin(); }
-/* Visitante — solo guarda el lead, sin Firebase Auth */
+/* Visitante — abre WhatsApp directo y guarda lead en Firestore */
 function doLogin(){
   const role = document.getElementById('loginRole').value;
   if(role !== 'prospect'){ doPortalLogin(); return; }
-  const name = (document.getElementById('loginName').value || 'amig@').trim();
-  const phone = document.getElementById('loginPhone').value.trim();
+  const name  = (document.getElementById('loginName').value || '').trim();
+  if(!name){
+    document.getElementById('loginName').focus();
+    document.getElementById('loginName').style.borderColor = 'var(--terra)';
+    setTimeout(() => { document.getElementById('loginName').style.borderColor = ''; }, 2000);
+    return;
+  }
   closeLogin();
-  showToast('¡Listo, '+name.split(' ')[0]+'! Te escribo por WhatsApp en un rato.');
-  /* Guardar lead en Firestore (opcional) */
-  db.collection('leads').add({ nombre:name, whatsapp:phone, fecha: firebase.firestore.FieldValue.serverTimestamp() }).catch(()=>{});
+  /* Mensaje pre-llenado para Mariana */
+  const msg = encodeURIComponent(
+    `Hola Mariana! 👋 Soy ${name} y me interesa reservar mi clase gratis de inglés. ¿Cómo le hacemos?`
+  );
+  window.open(`https://wa.me/${MARIANA_WA}?text=${msg}`, '_blank');
+  /* Guardar lead en Firestore como respaldo */
+  db.collection('leads').add({
+    nombre: name, fecha: firebase.firestore.FieldValue.serverTimestamp()
+  }).catch(() => {});
 }
 
 /* Iniciar sesión con correo + contraseña */
@@ -2623,9 +2664,9 @@ async function doPortalLogin(){
   try {
     const cred = await auth.signInWithEmailAndPassword(email, pass);
     const doc  = await db.collection('usuarios').doc(cred.user.uid).get();
-    const rol  = doc.exists ? doc.data().rol : document.getElementById('loginRole').value;
     closeLogin();
-    openPortal(rol);
+    if(doc.exists) _checkAndOpenPortal(doc.data(), cred.user);
+    else openPortal(document.getElementById('loginRole').value);
   } catch(e) {
     const msgs = {
       'auth/user-not-found':   'No existe una cuenta con ese correo.',
@@ -2651,14 +2692,21 @@ async function doRegister(){
   if(pass.length < 8){ errEl.textContent='La contraseña debe tener al menos 8 caracteres.'; errEl.style.display='block'; return; }
   try {
     const cred = await auth.createUserWithEmailAndPassword(email, pass);
-    await db.collection('usuarios').doc(cred.user.uid).set({
+    const data = {
       nombre, correo: email, whatsapp: phone, rol,
       nivel: rol==='alumno' ? 'A1' : null,
+      aprobado: rol === 'maestro' ? true : false,   // maestro: acceso inmediato; alumno: espera aprobación
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    });
+    };
+    await db.collection('usuarios').doc(cred.user.uid).set(data);
     closeLogin();
-    openPortal(rol);
-    showToast('¡Cuenta creada, '+nombre.split(' ')[0]+'! Bienvenid@.');
+    if(rol === 'alumno'){
+      _showPendingScreen('pendiente');
+      showToast('¡Cuenta creada! Mariana revisará tu acceso pronto.');
+    } else {
+      openPortal(rol);
+      showToast('¡Cuenta creada, '+nombre.split(' ')[0]+'! Bienvenid@.');
+    }
   } catch(e) {
     const msgs = {
       'auth/email-already-in-use': 'Ya existe una cuenta con ese correo.',
@@ -2714,9 +2762,11 @@ async function openPortal(which){
         const av = document.getElementById('aPortalAv');
         const nm = document.getElementById('aPortalName');
         const ro = document.getElementById('aPortalRole');
+        const gr = document.getElementById('aGreetName');
         if(av) av.textContent = ini;
         if(nm) nm.textContent = nombre;
         if(ro) ro.textContent = 'Alumno · ' + (d.nivel || 'A1');
+        if(gr) gr.textContent = nombre.split(' ')[0];
       } else {
         const av = document.getElementById('mPortalAv');
         const nm = document.getElementById('mPortalName');
@@ -2732,6 +2782,14 @@ async function openPortal(which){
 function closePortal(which){
   document.getElementById('portal-'+which).classList.remove('open');
   document.body.style.overflow='';
+  if(which === 'maestro'){
+    if(_classRerenderTimer){ clearInterval(_classRerenderTimer); _classRerenderTimer = null; }
+    if(_leadsUnsub){ _leadsUnsub(); _leadsUnsub = null; }
+    if(_solicitudesUnsub){ _solicitudesUnsub(); _solicitudesUnsub = null; }
+  }
+  if(which === 'alumno'){
+    if(_remUnsub){ _remUnsub(); _remUnsub = null; }
+  }
 }
 function portalTab(portal, tab, btn){
   document.querySelectorAll('#portal-'+portal+' .pp-panel').forEach(p=>p.classList.remove('active'));
@@ -2827,6 +2885,75 @@ function closeSchedule(){
   document.body.style.overflow = '';
 }
 function closeScheduleOut(e){ if(e.target.id==='scheduleOverlay') closeSchedule(); }
+
+/* ── Detalle alumno (maestro edita stats del portal) ── */
+let _sdUid = null;
+
+function openStudentDetail(uid){
+  const s = fsAlumnos.find(a => a.uid === uid);
+  if(!s) return;
+  _sdUid = uid;
+  document.getElementById('sdName').innerHTML = `Detalle de <em style="color:var(--sage);">${escHtml(s.nombre||'alumno')}</em>`;
+  document.getElementById('sdEmail').textContent = s.correo || '';
+  document.getElementById('sdCurso').value      = s.curso || '';
+  const nivSel = document.getElementById('sdNivel');
+  nivSel.value = s.nivel || 'A1';
+  if(!nivSel.value) nivSel.value = 'A1';
+  document.getElementById('sdAsistidas').value  = s.clasesAsistidas ?? '';
+  document.getElementById('sdTotales').value    = s.clasesTotales   ?? '';
+  document.getElementById('sdRacha').value      = s.rachaActiva     ?? '';
+  document.getElementById('sdTareas').value     = s.tareasPendientes ?? '';
+  document.getElementById('sdError').style.display = 'none';
+  document.getElementById('sdRemTitulo').value = '';
+  document.getElementById('sdRemMeta').value   = '';
+  document.getElementById('sdRemVence').value  = '';
+  document.getElementById('studentDetailOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  _loadSdReminders(uid);   // cargar recordatorios de este alumno en el modal
+}
+
+function closeStudentDetail(){
+  document.getElementById('studentDetailOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+  if(_sdRemUnsub){ _sdRemUnsub(); _sdRemUnsub = null; }
+  _sdUid = null;
+}
+
+function closeStudentDetailOut(e){ if(e.target.id==='studentDetailOverlay') closeStudentDetail(); }
+
+async function saveStudentDetail(){
+  if(!_sdUid) return;
+  const curso    = document.getElementById('sdCurso').value.trim();
+  const nivel    = document.getElementById('sdNivel').value;
+  const asistidas = parseInt(document.getElementById('sdAsistidas').value);
+  const totales   = parseInt(document.getElementById('sdTotales').value);
+  const racha     = parseInt(document.getElementById('sdRacha').value);
+  const tareas    = parseInt(document.getElementById('sdTareas').value);
+
+  const upd = { nivel };
+  if(curso) upd.curso = curso;
+  else      upd.curso = firebase.firestore.FieldValue.delete();
+  if(!isNaN(asistidas)) upd.clasesAsistidas  = asistidas;
+  if(!isNaN(totales))   upd.clasesTotales    = totales;
+  if(!isNaN(racha))     upd.rachaActiva      = racha;
+  if(!isNaN(tareas))    upd.tareasPendientes = tareas;
+
+  try {
+    await db.collection('usuarios').doc(_sdUid).update(upd);
+    // update local cache so table refreshes correctly
+    const idx = fsAlumnos.findIndex(a => a.uid === _sdUid);
+    if(idx >= 0) Object.assign(fsAlumnos[idx], upd);
+    showToast('✓ Datos del alumno guardados');
+    closeStudentDetail();
+    _renderMStudentRows();
+    _renderMGradesRows();
+    _updateMDashStats(_lastAllClases);
+  } catch(e){
+    const er = document.getElementById('sdError');
+    er.textContent = 'Error al guardar: ' + e.message;
+    er.style.display = 'block';
+  }
+}
 
 function resetScheduleBtn(){
   document.getElementById('scheduleBtnTxt').textContent = 'Crear clase y Meet';
@@ -2969,27 +3096,15 @@ function _renderMatCards(data, activeType){
   }).join('');
 }
 
-const TASKS = [
-  {who:"Juan Pérez",     level:"B1", task:"Reading Comprehension Unit 5", due:"mañana", status:"submitted"},
-  {who:"Luis Ramírez",   level:"A2", task:"Vocabulary List Unit 4",       due:"vencida",status:"pending"},
-  {who:"Ana Castillo",   level:"A2", task:"Speaking Practice · past",     due:"vencida",status:"pending"},
-  {who:"Fernanda Rojas", level:"B2", task:"Grammar Quiz · Conditionals",  due:"28 may", status:"submitted"},
-  {who:"Carlos Méndez",  level:"B1", task:"Writing · Formal Email",       due:"vencida",status:"pending"},
-  {who:"Sofía Torres",   level:"B1", task:"Listening drill Unit 3",       due:"29 may", status:"graded"},
-  {who:"Miguel Ángel",   level:"B2", task:"Debate script",                due:"30 may", status:"submitted"}
-];
-const CLASSES = [
-  {day:"LUN 19", time:"15:00", dur:90, name:"Express Pro B1",    group:"Grupo A · 5 alumnos", mode:"presencial"},
-  {day:"MAR 20", time:"15:00", dur:90, name:"Express Pro B2",    group:"Grupo B · 3 alumnos", mode:"presencial"},
-  {day:"MIE 21", time:"17:00", dur:60, name:"1·a·1 — Juan Pérez",group:"Individual",          mode:"online"},
-  {day:"JUE 22", time:"15:00", dur:90, name:"Express Pro B1",    group:"Grupo A · 5 alumnos", mode:"presencial"},
-  {day:"VIE 23", time:"19:00", dur:90, name:"Business English",  group:"Grupo C · 4 alumnos", mode:"presencial"}
-];
 
 /* ═══════════════════ Firestore listeners */
 let _chatUnsubAlumno  = null;
 let _chatUnsubMaestro = null;
 let _gradesUnsub      = null;
+let _classesUnsub     = null;
+let _leadsUnsub       = null;
+let _leadsFirstLoad   = true; // no notificar leads que ya existían al abrir
+let _lastAllClases    = [];   // cache de clases para dashboard
 let activeMChat       = null; // {uid, nombre}
 let fsAlumnos         = [];   // cache de alumnos de Firestore
 
@@ -3011,10 +3126,95 @@ async function renderAlumno(){
       }
     }
   }
+  // Próxima clase desde Firestore
+  _loadNextClass();
   // Calificaciones en tiempo real
   _setupAlumnoGrades();
   // Chat en tiempo real
   _setupAlumnoChat();
+  // Actividad reciente (clases pasadas)
+  _loadRecentActivity();
+  // Recordatorios en tiempo real
+  _listenReminders();
+}
+
+let _countdownTimer = null;
+
+async function _loadNextClass(){
+  const user = auth.currentUser;
+  if(!user) return;
+  // Buscar clases donde el correo del alumno está en correosInvitados
+  const correo = user.email;
+  const hoy    = new Date().toISOString().split('T')[0];
+  try {
+    const snap = await db.collection('clases')
+      .where('correosInvitados','array-contains', correo)
+      .get();
+
+    // Filtrar las que aún no han pasado y ordenar por fecha+hora
+    const proximas = snap.docs
+      .map(d => ({id:d.id, ...d.data()}))
+      .filter(c => {
+        const dt = new Date(`${c.fecha}T${c.horaInicio}:00`);
+        return dt > new Date();
+      })
+      .sort((a,b) => {
+        const da = new Date(`${a.fecha}T${a.horaInicio}:00`);
+        const db2 = new Date(`${b.fecha}T${b.horaInicio}:00`);
+        return da - db2;
+      });
+
+    const titleEl = document.getElementById('aNextTitle');
+    const infoEl  = document.getElementById('aNextInfo');
+    const meetEl  = document.getElementById('aNextMeet');
+    const cdEl    = document.getElementById('aCountdown');
+
+    if(!proximas.length){
+      if(titleEl) titleEl.textContent = 'Sin clases próximas programadas';
+      if(infoEl)  infoEl.textContent  = 'Mariana aún no ha agendado tu próxima clase.';
+      return;
+    }
+
+    const c = proximas[0];
+    const startDt = new Date(`${c.fecha}T${c.horaInicio}:00`);
+    const endDt   = new Date(startDt.getTime() + (c.duracionMin||90)*60000);
+
+    // Formato de fecha legible
+    const fechaStr = startDt.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+    const horaStr  = startDt.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'})
+                   + ' – ' + endDt.toLocaleTimeString('es-MX',{hour:'2-digit',minute:'2-digit'});
+
+    if(titleEl) titleEl.textContent = 'Próxima clase · ' + (c.titulo||'Clase de inglés');
+    if(infoEl)  infoEl.textContent  = fechaStr + ' · ' + horaStr + ' · Mariana H.';
+
+    // Botón Meet
+    if(meetEl){
+      if(c.meetLink){
+        meetEl.href = c.meetLink;
+        meetEl.style.display = 'inline-flex';
+      } else {
+        meetEl.style.display = 'none';
+      }
+    }
+
+    // Countdown
+    if(cdEl){
+      cdEl.style.display = 'block';
+      clearInterval(_countdownTimer);
+      function _tick(){
+        const diff = startDt - new Date();
+        if(diff <= 0){ cdEl.firstChild.textContent = '¡Es ahora!'; clearInterval(_countdownTimer); return; }
+        const h = Math.floor(diff/3600000);
+        const m = Math.floor((diff%3600000)/60000);
+        const s = Math.floor((diff%60000)/1000);
+        const pad = n => String(n).padStart(2,'0');
+        cdEl.firstChild.textContent = (h>0 ? pad(h)+':' : '') + pad(m)+':'+pad(s);
+      }
+      _tick();
+      _countdownTimer = setInterval(_tick, 1000);
+    }
+
+  } catch(e){ console.warn('clases:', e); }
 }
 
 function _setupAlumnoGrades(){
@@ -3025,6 +3225,8 @@ function _setupAlumnoGrades(){
     const cal = d.calificaciones || {};
     const avg = calcAvg(cal);
     const g = id => document.getElementById(id);
+
+    /* ── Calificaciones tab ── */
     if(g('aStatAvg'))    g('aStatAvg').textContent    = avg ?? '—';
     if(g('aStatAttend')) g('aStatAttend').textContent = d.asistencia ? d.asistencia+'%' : '—';
     if(g('aStatLevel'))  g('aStatLevel').textContent  = d.nivel || '—';
@@ -3038,7 +3240,172 @@ function _setupAlumnoGrades(){
         return `<tr><td>${lbl}</td><td><span class="pill ${pill}">${txt}</span></td></tr>`;
       }).join('');
     }
+
+    /* ── Dashboard inicio ── */
+    // Bienvenida / curso
+    const curso = d.curso || (d.nivel ? 'Nivel '+d.nivel : 'Inglés con Mariana');
+    if(g('aWelcomeSub')) g('aWelcomeSub').textContent = curso + ' · con Mariana H.';
+
+    // Progreso del ciclo (clases asistidas / totales)
+    const asist  = d.clasesAsistidas ?? null;
+    const total  = d.clasesTotales  ?? null;
+    const pct    = (asist != null && total) ? Math.round((asist/total)*100) : null;
+    if(g('aRingPct'))  g('aRingPct').textContent = (pct ?? 0) + '%';
+    if(g('aRingFill')) g('aRingFill').setAttribute('stroke-dashoffset', pct != null ? Math.round(264 - (264*pct/100)) : 264);
+    if(g('aStatAsist')){
+      g('aStatAsist').innerHTML = asist != null
+        ? `${asist}<span style="font-size:.5em;color:var(--muted);">/${total??'?'}</span>`
+        : '—';
+    }
+    if(g('aStatAsistSub')) g('aStatAsistSub').textContent = total ? 'de '+total+' clases del ciclo' : 'clases este ciclo';
+
+    // Promedio real
+    if(g('aStatProm')) g('aStatProm').textContent = avg ?? '—';
+
+    // Racha activa
+    if(g('aStatRacha')) g('aStatRacha').textContent = d.rachaActiva ?? '—';
+
+    // Tareas pendientes
+    if(g('aStatTareas')) g('aStatTareas').textContent = d.tareasPendientes ?? '—';
   });
+}
+
+let _alumnoMsgSeen  = false;  // true cuando el alumno tiene abierto el chat esta sesión
+let _remUnsub       = null;   // onSnapshot de recordatorios del alumno
+let _sdRemUnsub     = null;   // onSnapshot de recordatorios en modal maestro
+
+/* ── Tiempo relativo ── */
+function _relTime(fechaStr){
+  const d = new Date(fechaStr + 'T12:00:00');
+  const hoy = new Date(); hoy.setHours(0,0,0,0);
+  const diff = Math.round((hoy - d) / 86400000);
+  if(diff === 0) return 'hoy';
+  if(diff === 1) return 'ayer';
+  if(diff < 7)  return 'hace ' + diff + ' d';
+  return 'hace ' + Math.round(diff/7) + ' sem';
+}
+
+/* ──────────────────── Actividad reciente (clases pasadas del alumno) */
+async function _loadRecentActivity(){
+  const el = document.getElementById('aFeedList');
+  if(!el) return;
+  const user = auth.currentUser;
+  if(!user){ el.innerHTML = ''; return; }
+  try {
+    const snap = await db.collection('clases')
+      .where('correosInvitados','array-contains', user.email).get();
+    const hoy = new Date().toISOString().slice(0,10);
+    const pasadas = snap.docs
+      .map(d => ({...d.data()}))
+      .filter(c => c.fecha && c.fecha < hoy)
+      .sort((a,b) => (a.fecha+a.horaInicio < b.fecha+b.horaInicio) ? 1 : -1)
+      .slice(0, 6);
+    if(!pasadas.length){
+      el.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px;">Sin clases previas aún.</p>';
+      return;
+    }
+    el.innerHTML = '<div class="feed">' + pasadas.map(c => {
+      const dt  = new Date(c.fecha + 'T12:00:00');
+      const dia = dt.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'});
+      return `<div class="feed-item">
+        <div class="feed-dot" style="background:var(--sage);color:var(--paper);">★</div>
+        <div>Clase: <strong>${escHtml(c.titulo||'sin título')}</strong></div>
+        <time>${_relTime(c.fecha)} · ${escHtml(dia)}</time>
+      </div>`;
+    }).join('') + '</div>';
+  } catch(e){
+    el.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:16px;">No se pudo cargar la actividad.</p>';
+  }
+}
+
+/* ──────────────────── Recordatorios (alumno — onSnapshot) */
+function _listenReminders(){
+  const uid = auth.currentUser?.uid;
+  if(!uid || _remUnsub) return;
+  _remUnsub = db.collection('usuarios').doc(uid).collection('recordatorios')
+    .orderBy('creadoEn','asc')
+    .onSnapshot(snap => {
+      const all     = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      const pending = all.filter(r => !r.hecho);
+      const el      = document.getElementById('aReminderList');
+      if(!el) return;
+      if(!pending.length){
+        el.innerHTML = '<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px;">Sin recordatorios pendientes 🎉</p>';
+        return;
+      }
+      el.innerHTML = pending.map(r =>
+        `<div class="task" id="rem_${escHtml(r.id)}">
+          <div class="task-check" onclick="markReminderDone('${escHtml(r.id)}')">✓</div>
+          <div class="task-info">
+            <div class="task-title">${escHtml(r.titulo||'')}</div>
+            ${r.meta ? `<div class="task-meta">${escHtml(r.meta)}</div>` : ''}
+          </div>
+          ${r.vence ? `<span class="task-due${r.urgente?' urgent':''}">${escHtml(r.vence)}</span>` : ''}
+        </div>`
+      ).join('');
+    });
+}
+
+function markReminderDone(remId){
+  const uid = auth.currentUser?.uid;
+  if(!uid) return;
+  // Animación visual → luego actualizar Firestore
+  const el = document.getElementById('rem_'+remId);
+  if(el) el.classList.add('done');
+  setTimeout(() => {
+    db.collection('usuarios').doc(uid).collection('recordatorios').doc(remId)
+      .update({ hecho: true }).catch(() => {});
+  }, 400);
+}
+
+/* ──────────────────── Recordatorios en modal maestro */
+function _loadSdReminders(studentUid){
+  if(_sdRemUnsub){ _sdRemUnsub(); _sdRemUnsub = null; }
+  const el = document.getElementById('sdRemList');
+  if(!el) return;
+  _sdRemUnsub = db.collection('usuarios').doc(studentUid).collection('recordatorios')
+    .orderBy('creadoEn','asc')
+    .onSnapshot(snap => {
+      const all = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      if(!all.length){
+        el.innerHTML = '<p style="font-size:12px;color:var(--muted);margin-bottom:8px;">Sin recordatorios aún.</p>';
+        return;
+      }
+      el.innerHTML = all.map(r => {
+        const done = r.hecho;
+        return `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);${done?'opacity:.45;':''}">
+          <div style="flex:1;min-width:0;">
+            <span style="font-size:13px;font-weight:600;${done?'text-decoration:line-through;':''}">${escHtml(r.titulo||'')}</span>
+            ${r.vence ? `<span style="font-size:11px;color:var(--muted);margin-left:6px;">${escHtml(r.vence)}</span>` : ''}
+            ${r.meta  ? `<div style="font-size:11px;color:var(--muted);">${escHtml(r.meta)}</div>` : ''}
+          </div>
+          <button class="actbtn" style="flex-shrink:0;font-size:11px;" onclick="deleteReminder('${escHtml(studentUid)}','${escHtml(r.id)}')">✕</button>
+        </div>`;
+      }).join('');
+    });
+}
+
+function addReminder(){
+  if(!_sdUid) return;
+  const titulo = document.getElementById('sdRemTitulo').value.trim();
+  if(!titulo){ document.getElementById('sdRemTitulo').focus(); return; }
+  const meta   = document.getElementById('sdRemMeta').value.trim();
+  const vence  = document.getElementById('sdRemVence').value.trim();
+  const data   = { titulo, hecho:false, creadoEn: firebase.firestore.FieldValue.serverTimestamp() };
+  if(meta)  data.meta  = meta;
+  if(vence) data.vence = vence;
+  db.collection('usuarios').doc(_sdUid).collection('recordatorios').add(data)
+    .then(() => {
+      document.getElementById('sdRemTitulo').value = '';
+      document.getElementById('sdRemMeta').value   = '';
+      document.getElementById('sdRemVence').value  = '';
+      showToast('✓ Recordatorio agregado');
+    }).catch(() => showToast('Error al guardar recordatorio'));
+}
+
+function deleteReminder(studentUid, remId){
+  db.collection('usuarios').doc(studentUid).collection('recordatorios').doc(remId)
+    .delete().catch(() => showToast('Error al eliminar'));
 }
 
 function _setupAlumnoChat(){
@@ -3052,7 +3419,18 @@ function _setupAlumnoChat(){
       const last = snap.docs[snap.docs.length-1]?.data();
       const prev = document.getElementById('aChatPrev');
       if(prev && last) prev.textContent = last.texto.substring(0,35);
+      // Badge: mostrar si el último mensaje es de maestro y el alumno no lo ha visto
+      if(last && last.de === 'maestro' && !_alumnoMsgSeen){
+        _setBadge('aBadgeMensajes', 1);
+      } else {
+        _setBadge('aBadgeMensajes', 0);
+      }
     });
+}
+
+function _clearAMsgBadge(){
+  _alumnoMsgSeen = true;
+  _setBadge('aBadgeMensajes', 0);
 }
 
 function fMat(type, btn){
@@ -3087,32 +3465,177 @@ async function renderMaestro(){
   _renderMStudentRows();
   _renderMGradesRows();
   _renderMConvList();
-  _renderMTasks();
-  _renderMClasses();
+  _renderMClasses();          // onSnapshot → llama _updateMDashStats internamente
+  _updateMDashStats([]);      // render inicial con los alumnos ya cargados (clases llegan por snapshot)
+  _listenLeads();             // escuchar reservas del formulario público en tiempo real
+  _listenSolicitudes();       // escuchar alumnos pendientes de aprobación
+}
+
+/* ──────────────────── Dashboard maestro (stats en tiempo real) */
+function _mSaludo(){
+  const h = new Date().getHours();
+  return h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches';
+}
+
+function _updateMDashStats(allClases){
+  const g  = id => document.getElementById(id);
+  const hoy = new Date().toISOString().slice(0,10); // YYYY-MM-DD
+  const now  = new Date();
+
+  /* ── Saludo dinámico ── */
+  const greetEl = g('mDashGreet');
+  if(greetEl) greetEl.innerHTML = `${_mSaludo()}, <em>Mariana</em>.`;
+
+  /* ── Clases de hoy ── */
+  const clasesHoy = allClases.filter(c => c.fecha === hoy)
+    .sort((a,b) => a.horaInicio < b.horaInicio ? -1 : 1);
+  const proxHoy   = clasesHoy.find(c => new Date(`${c.fecha}T${c.horaInicio}:00`) > now);
+
+  /* ── Subtítulo del header ── */
+  const sub = g('mDashSub');
+  if(sub){
+    const fechaStr = now.toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long'});
+    const partes = [];
+    if(clasesHoy.length) partes.push(`${clasesHoy.length} clase${clasesHoy.length!==1?'s':''} hoy`);
+    const totalPend = fsAlumnos.reduce((s,a) => s + (a.tareasPendientes||0), 0);
+    if(totalPend) partes.push(`${totalPend} tarea${totalPend!==1?'s':''} sin calificar`);
+    sub.textContent = fechaStr + (partes.length ? ' · ' + partes.join(' · ') : '');
+  }
+
+  /* ── Stat 1: Total alumnos ── */
+  if(g('mStatAlumnos')) g('mStatAlumnos').textContent = fsAlumnos.length || '0';
+  if(g('mStatAlumnosSub')){
+    g('mStatAlumnosSub').textContent = fsAlumnos.length === 1 ? '1 alumno activo' : `${fsAlumnos.length} alumnos activos`;
+  }
+
+  /* ── Stat 2: Asistencia prom. ── */
+  const conAsist = fsAlumnos.filter(a => a.clasesAsistidas != null && a.clasesTotales);
+  if(g('mStatAsist')){
+    if(conAsist.length){
+      const prom = conAsist.reduce((s,a) => s + (a.clasesAsistidas/a.clasesTotales), 0) / conAsist.length;
+      g('mStatAsist').textContent = Math.round(prom*100) + '%';
+    } else {
+      g('mStatAsist').textContent = '—';
+    }
+  }
+
+  /* ── Stat 3: Clases hoy ── */
+  if(g('mStatClasesHoy')) g('mStatClasesHoy').textContent = clasesHoy.length || '0';
+  if(g('mStatClasesHoySub')){
+    g('mStatClasesHoySub').textContent = proxHoy
+      ? `próxima: ${proxHoy.horaInicio}`
+      : clasesHoy.length ? 'ya terminaron' : 'sin clases hoy';
+  }
+
+  /* ── Stat 4: Por calificar (suma de tareasPendientes) ── */
+  const totalCalif = fsAlumnos.reduce((s,a) => s + (a.tareasPendientes||0), 0);
+  if(g('mStatCalif')) g('mStatCalif').textContent = totalCalif || '0';
+
+  /* ── Card "Clases de hoy" ── */
+  const todayEl = g('mTodayClasses');
+  if(todayEl){
+    if(!clasesHoy.length){
+      todayEl.innerHTML = `<p style="color:var(--muted);font-size:13px;text-align:center;padding:20px;">Sin clases programadas hoy.<br><span style="font-size:12px;">Usa <strong>+ nueva clase</strong> para agendar una.</span></p>`;
+    } else {
+      todayEl.innerHTML = clasesHoy.map((c,i) => {
+        const isLast = i === clasesHoy.length-1;
+        const names  = (c.alumnos&&c.alumnos.length) ? c.alumnos.join(', ') : (c.correosInvitados||[]).join(', ')||'—';
+        const isPast = new Date(`${c.fecha}T${c.horaInicio}:00`) < now;
+        const meetBtn = c.meetLink
+          ? `<a class="actbtn primary" href="${escHtml(c.meetLink)}" target="_blank" rel="noopener" style="text-decoration:none;">Meet →</a>`
+          : '';
+        return `<div class="class-card" style="margin-bottom:${isLast?0:10}px;border:none;background:var(--cream);${isPast?'opacity:.5;':''}">
+          <div class="class-time">
+            <div class="class-time-h">${escHtml(c.horaInicio||'')}</div>
+            <div class="class-time-d">hoy · ${c.duracionMin||'?'} min</div>
+          </div>
+          <div class="class-info">
+            <h4>${escHtml(c.titulo||'Clase')}</h4>
+            <p><span>${escHtml(names)}</span>${c.descripcion?`<span>· ${escHtml(c.descripcion)}</span>`:''}</p>
+          </div>
+          <div class="class-acts">${meetBtn}</div>
+        </div>`;
+      }).join('');
+    }
+  }
+
+  /* ── Card "Necesitan atención" ── */
+  const attnEl = g('mAttnList');
+  if(attnEl){
+    const attn = fsAlumnos.filter(a => {
+      const pct = (a.clasesAsistidas != null && a.clasesTotales)
+        ? a.clasesAsistidas / a.clasesTotales : null;
+      const avg = calcAvg(a.calificaciones);
+      return (pct !== null && pct < 0.8) || (avg !== null && +avg < 7);
+    });
+    if(!attn.length){
+      attnEl.innerHTML = `<div style="text-align:center;padding:24px;color:var(--muted);"><div style="font-size:24px;margin-bottom:8px;">✓</div><p style="font-size:13px;">¡Todos los alumnos van bien!</p></div>`;
+    } else {
+      attnEl.innerHTML = attn.map((a,i) => {
+        const ini = (a.nombre||'?')[0].toUpperCase();
+        const pct = (a.clasesAsistidas != null && a.clasesTotales) ? Math.round(a.clasesAsistidas/a.clasesTotales*100) : null;
+        const avg = calcAvg(a.calificaciones);
+        const tags = [];
+        if(pct !== null && pct < 80) tags.push(`<span class="pill pill-terra">${pct}% asist.</span>`);
+        if(avg !== null && +avg < 7)  tags.push(`<span class="pill pill-butter">prom. ${avg}</span>`);
+        const isLast = i === attn.length-1;
+        return `<div class="attn${isLast?'':''}" style="${isLast?'':'border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:16px;'}">
+          <div class="attn-top">
+            <div class="cell-av" style="background:rgba(198,106,78,.15);color:var(--terra);">${escHtml(ini)}</div>
+            <strong>${escHtml(a.nombre||a.correo||'—')}</strong>
+            ${tags.join(' ')}
+          </div>
+          <div class="attn-acts" style="margin-top:10px;">
+            <button class="actbtn primary" onclick="openStudentDetail('${escHtml(a.uid)}')">editar datos</button>
+            <button class="actbtn" onclick="openMChat('${escHtml(a.uid)}','${escHtml(a.nombre||'')}')">mensaje</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+  }
 }
 
 function _renderMStudentRows(){
   const tbody = document.getElementById('mStudentRows');
   if(!tbody) return;
   if(!fsAlumnos.length){
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:20px;">Sin alumnos registrados aún.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:20px;">Sin alumnos registrados aún.</td></tr>';
     return;
   }
   tbody.innerHTML = fsAlumnos.map(s => {
-    const ini  = (s.nombre||'?')[0].toUpperCase();
-    const avg  = calcAvg(s.calificaciones) ?? '—';
+    const ini   = (s.nombre||'?')[0].toUpperCase();
+    const avg   = calcAvg(s.calificaciones) ?? '—';
     const nivel = s.nivel || '—';
-    const pill = nivel.startsWith('B2')?'pill-sage':nivel.startsWith('B1')?'pill-butter':'pill-terra';
-    return `<tr>
+    const pill  = nivel.startsWith('B2')||nivel.startsWith('C')?'pill-sage':nivel.startsWith('B1')?'pill-butter':'pill-terra';
+    const asist = s.clasesAsistidas ?? null;
+    const total = s.clasesTotales  ?? null;
+    const pct   = (asist != null && total) ? Math.round((asist/total)*100) : 0;
+    const avgColor = avg>=9?'var(--sage)':avg>=7?'var(--ink)':'var(--terra)';
+    // Estado de acceso
+    const bloqueado = s.bloqueado;
+    const pendiente = s.aprobado === false && !bloqueado;
+    const accesoBadge = bloqueado
+      ? `<span class="pill pill-terra" style="font-size:10px;">bloqueado</span>`
+      : pendiente
+      ? `<span class="pill pill-butter" style="font-size:10px;">pendiente</span>`
+      : `<span class="pill pill-sage"  style="font-size:10px;">activo</span>`;
+    const accesoBtn = bloqueado
+      ? `<button class="actbtn" style="font-size:11px;color:var(--sage);" onclick="unblockStudent('${escHtml(s.uid)}')">desbloquear</button>`
+      : `<button class="actbtn" style="font-size:11px;color:var(--terra);" onclick="blockStudent('${escHtml(s.uid)}')">bloquear</button>`;
+    return `<tr style="${bloqueado?'opacity:.5;':''}">
       <td><div class="cell-name">
         <div class="cell-av" style="background:var(--cream-2);color:var(--ink);">${escHtml(ini)}</div>
-        <div><strong>${escHtml(s.nombre||'')}</strong><span style="font-size:11px;color:var(--muted);">${escHtml(s.correo||'')}</span></div>
+        <div><strong>${escHtml(s.nombre||'')}</strong><br><span style="font-size:11px;color:var(--muted);">${escHtml(s.correo||'')}</span></div>
       </div></td>
       <td><span class="pill ${pill}">${escHtml(nivel)}</span></td>
-      <td><div class="pbar"><div class="pbar-fill" style="width:40%;background:var(--sage);"></div></div></td>
-      <td><span style="font-size:13px;color:var(--sage);">${s.asistencia ? s.asistencia+'%' : '—'}</span></td>
-      <td><strong style="color:${avg>=9?'var(--sage)':avg>=7?'var(--ink)':'var(--terra)'};">${avg}</strong></td>
-      <td><button class="actbtn" onclick="openMChat('${escHtml(s.uid)}','${escHtml(s.nombre||'')}')">chat</button></td>
+      <td title="${asist??'?'}/${total??'?'} clases"><div class="pbar"><div class="pbar-fill" style="width:${pct}%;background:var(--sage);"></div></div><span style="font-size:10px;color:var(--muted);">${pct}%</span></td>
+      <td><span style="font-size:13px;color:var(--sage);">${asist!=null ? asist+'/'+(total??'?') : '—'}</span></td>
+      <td><strong style="color:${avgColor};">${avg}</strong></td>
+      <td style="white-space:nowrap;">${accesoBadge}<br style="display:block;margin:3px 0;">${accesoBtn}</td>
+      <td style="white-space:nowrap;">
+        <button class="actbtn" onclick="openMChat('${escHtml(s.uid)}','${escHtml(s.nombre||'')}',this)">chat</button>
+        <button class="actbtn" style="margin-left:4px;" onclick="openStudentDetail('${escHtml(s.uid)}')">✎</button>
+      </td>
     </tr>`;
   }).join('');
 }
@@ -3164,64 +3687,291 @@ function saveGrade(uid, field, val){
   }, 700);
 }
 
+/* ──────────────────── Badge helpers */
+function _setBadge(id, n){
+  const el = document.getElementById(id);
+  if(!el) return;
+  if(n > 0){ el.textContent = n; el.style.display = ''; }
+  else { el.style.display = 'none'; }
+}
+
+/* ──────────────────── Mensajes maestro — lista de alumnos con unread */
+let _lastOpenedAt = {};  // uid → timestamp ms cuando se abrió ese chat
+let _unreadCount  = 0;
+
 function _renderMConvList(){
   const cv = document.getElementById('mConvList');
   if(!cv) return;
   if(!fsAlumnos.length){
     cv.innerHTML = '<div style="padding:16px;color:var(--muted);font-size:13px;">Sin alumnos registrados.</div>';
+    _setBadge('mBadgeMensajes', 0);
     return;
   }
+  // Dibujar lista (sin saber aún quién tiene mensajes)
   cv.innerHTML = fsAlumnos.map(s => {
     const ini = (s.nombre||'?')[0].toUpperCase();
-    return `<div class="conv" id="conv_${s.uid}" onclick="openMChat('${escHtml(s.uid)}','${escHtml(s.nombre||'')}',this)">
-      <div class="conv-av" style="background:var(--cream-2);color:var(--ink);">${escHtml(ini)}</div>
+    return `<div class="conv" id="conv_${escHtml(s.uid)}" onclick="openMChat('${escHtml(s.uid)}','${escHtml(s.nombre||'')}',this)">
+      <div style="position:relative;flex-shrink:0;">
+        <div class="conv-av" style="background:var(--cream-2);color:var(--ink);">${escHtml(ini)}</div>
+        <span id="dot_${escHtml(s.uid)}" style="display:none;position:absolute;top:0;right:0;width:9px;height:9px;background:var(--terra);border-radius:50%;border:2px solid var(--paper);"></span>
+      </div>
       <div class="conv-info">
         <div class="conv-name">${escHtml(s.nombre||'')}</div>
-        <div class="conv-prev" id="mprev_${s.uid}">sin mensajes aún</div>
+        <div class="conv-prev" id="mprev_${escHtml(s.uid)}">sin mensajes aún</div>
       </div>
     </div>`;
   }).join('');
-  // Cargar último mensaje de cada alumno
+
+  // Cargar último mensaje de cada alumno → marcar unread si es de alumno y no visto
+  _unreadCount = 0;
+  let resolved = 0;
   fsAlumnos.forEach(s => {
     db.collection('chats').doc(s.uid).collection('mensajes')
       .orderBy('fecha','desc').limit(1).get()
       .then(snap => {
         if(!snap.empty){
+          const msg = snap.docs[0].data();
           const prev = document.getElementById('mprev_'+s.uid);
-          if(prev) prev.textContent = snap.docs[0].data().texto.substring(0,40);
+          if(prev) prev.textContent = (msg.de==='alumno'?'': '↩ ') + msg.texto.substring(0,38);
+          // Marcar como no leído si el último mensaje es del alumno y no se ha abierto
+          // Unread: último mensaje es del alumno Y llegó DESPUÉS de que Mariana abrió ese chat
+          const msgMs    = msg.fecha?.toMillis ? msg.fecha.toMillis() : 0;
+          const openedMs = _lastOpenedAt[s.uid] || 0;
+          if(msg.de === 'alumno' && msgMs > openedMs){
+            const dot = document.getElementById('dot_'+s.uid);
+            if(dot) dot.style.display = 'block';
+            _unreadCount++;
+          }
         }
-      }).catch(()=>{});
+        resolved++;
+        if(resolved === fsAlumnos.length) _setBadge('mBadgeMensajes', _unreadCount);
+      }).catch(() => {
+        resolved++;
+        if(resolved === fsAlumnos.length) _setBadge('mBadgeMensajes', _unreadCount);
+      });
   });
 }
 
-function _renderMTasks(){
-  const tr = document.getElementById('mTaskRows');
-  if(!tr) return;
-  tr.innerHTML = TASKS.map(t=>{
-    const stPill = t.status==='pending'?'pill-terra':t.status==='submitted'?'pill-butter':'pill-sage';
-    const stLbl  = t.status==='pending'?'sin entregar':t.status==='submitted'?'por calificar':'calificada';
-    const dueCls = t.due==='vencida'?'style="color:var(--terra);font-weight:600;"':'';
-    return `<tr>
-      <td><strong>${t.who}</strong></td>
-      <td><span class="pill pill-cream">${t.level}</span></td>
-      <td>${t.task}</td>
-      <td><span ${dueCls}>${t.due}</span></td>
-      <td><span class="pill ${stPill}">${stLbl}</span></td>
-      <td><button class="actbtn primary">${t.status==='submitted'?'calificar':'recordar'}</button></td>
-    </tr>`;
+/* ──────────────────── Tareas — datos reales de fsAlumnos */
+let _classRerenderTimer = null;
+
+/* ──────────────────── Leads (reservas del formulario público) */
+/* ──────────────────── Solicitudes de acceso (alumnos pendientes) */
+let _solicitudesUnsub = null;
+
+function _listenSolicitudes(){
+  if(_solicitudesUnsub){ _solicitudesUnsub(); _solicitudesUnsub = null; }
+  _solicitudesUnsub = db.collection('usuarios')
+    .where('rol','==','alumno')
+    .where('aprobado','==',false)
+    .onSnapshot(snap => {
+      const pending = snap.docs.map(d => ({uid:d.id, ...d.data()}))
+                              .filter(d => !d.bloqueado);
+      const card  = document.getElementById('mSolicitudesCard');
+      const badge = document.getElementById('mSolicitudesBadge');
+      if(card){
+        card.style.display = pending.length ? '' : 'none';
+        if(badge) badge.textContent = pending.length;
+      }
+      const list = document.getElementById('mSolicitudesList');
+      if(!list) return;
+      if(!pending.length){ list.innerHTML = ''; return; }
+      list.innerHTML = pending.map((s, i) => {
+        const isLast = i === pending.length - 1;
+        const sep = isLast ? '' : 'border-bottom:1px solid rgba(198,106,78,.2);padding-bottom:14px;margin-bottom:14px;';
+        const fecha = s.createdAt?.toDate ? s.createdAt.toDate().toLocaleDateString('es-MX',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+        return `<div style="${sep}display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:600;font-size:14px;">${escHtml(s.nombre||'Sin nombre')}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px;">${escHtml(s.correo||'')}${fecha?' · '+fecha:''}</div>
+          </div>
+          <div style="display:flex;gap:6px;flex-shrink:0;">
+            <button class="actbtn primary" style="background:var(--sage);border-color:var(--sage);" onclick="approveStudent('${escHtml(s.uid)}','${escHtml(s.nombre||'')}')">✓ Aprobar</button>
+            <button class="actbtn" style="color:var(--terra);" onclick="blockStudent('${escHtml(s.uid)}')">Bloquear</button>
+          </div>
+        </div>`;
+      }).join('');
+    }, () => {/* sin índice todavía — ignorar */ });
+}
+
+function approveStudent(uid, nombre){
+  db.collection('usuarios').doc(uid).update({ aprobado: true })
+    .then(() => showToast('✓ Acceso aprobado para ' + (nombre||'el alumno')))
+    .catch(() => showToast('Error al aprobar'));
+}
+
+function blockStudent(uid){
+  db.collection('usuarios').doc(uid).update({ bloqueado: true, aprobado: false })
+    .then(() => showToast('Alumno bloqueado'))
+    .catch(() => showToast('Error al bloquear'));
+}
+
+function unblockStudent(uid){
+  db.collection('usuarios').doc(uid).update({ bloqueado: false, aprobado: true })
+    .then(() => showToast('✓ Acceso restaurado'))
+    .catch(() => showToast('Error al restaurar'));
+}
+
+function _listenLeads(){
+  if(_leadsUnsub){ _leadsUnsub(); _leadsUnsub = null; }
+  _leadsFirstLoad = true;
+  _leadsUnsub = db.collection('leads')
+    .orderBy('fecha','desc').limit(30)
+    .onSnapshot(snap => {
+      const docs = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      const pendientes = docs.filter(d => !d.atendido);
+
+      // Toast solo para leads nuevos (no el primer load)
+      if(!_leadsFirstLoad){
+        snap.docChanges().forEach(ch => {
+          if(ch.type === 'added' && !ch.doc.data().atendido){
+            const d = ch.doc.data();
+            showToast('🔔 Nueva reserva: ' + (d.nombre||'sin nombre') + ' · ' + (d.whatsapp||'sin número'));
+          }
+        });
+      }
+      _leadsFirstLoad = false;
+
+      // Mostrar / ocultar la tarjeta
+      const card = document.getElementById('mLeadsCard');
+      const badge = document.getElementById('mLeadsBadge');
+      if(card){
+        card.style.display = pendientes.length ? '' : 'none';
+        if(badge) badge.textContent = pendientes.length;
+      }
+      _renderLeads(pendientes);
+    }, () => {/* sin permisos — ignorar */ });
+}
+
+function _renderLeads(leads){
+  const el = document.getElementById('mLeadsList');
+  if(!el) return;
+  if(!leads.length){ el.innerHTML = ''; return; }
+  el.innerHTML = leads.map((l, i) => {
+    const isLast  = i === leads.length - 1;
+    const nombre = escHtml(l.nombre || 'Sin nombre');
+    const fecha  = l.fecha?.toDate ? l.fecha.toDate().toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) : '';
+    const waMsg  = encodeURIComponent(`Hola ${l.nombre||''}, soy Mariana 👋 Quedé en responderte sobre la clase gratis de inglés. ¿Cuándo tienes disponibilidad?`);
+    const waLink = `https://wa.me/${MARIANA_WA}?text=${waMsg}`;
+    const sep    = isLast ? '' : 'border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px;';
+    return `<div style="${sep}display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:0;">
+        <div style="font-weight:600;font-size:14px;">${nombre}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">${fecha || 'fecha desconocida'}</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-shrink:0;">
+        <a class="actbtn primary" href="${waLink}" target="_blank" rel="noopener" style="text-decoration:none;background:#25D366;border-color:#25D366;">WhatsApp →</a>
+        <button class="actbtn" onclick="markLeadDone('${escHtml(l.id)}')">✓ atendido</button>
+      </div>
+    </div>`;
   }).join('');
+}
+
+function markLeadDone(leadId){
+  db.collection('leads').doc(leadId).update({ atendido: true })
+    .then(() => showToast('Marcado como atendido'))
+    .catch(() => showToast('Error al actualizar'));
+}
+
+/* Renderiza mClassList desde el caché sin ir a Firestore — se llama cada minuto */
+function _paintClassList(){
+  const cl  = document.getElementById('mClassList');
+  const sub = document.getElementById('mAgendaSubhead');
+  if(!cl) return;
+  const all = _lastAllClases;
+
+  const now     = new Date();
+  const proximas = all
+    .filter(c => new Date(`${c.fecha}T${c.horaInicio}:00`) >= now)
+    .sort((a,b) => (`${a.fecha}T${a.horaInicio}` < `${b.fecha}T${b.horaInicio}`) ? -1 : 1);
+  const pasadas  = all
+    .filter(c => new Date(`${c.fecha}T${c.horaInicio}:00`) < now)
+    .sort((a,b) => (`${a.fecha}T${a.horaInicio}` > `${b.fecha}T${b.horaInicio}`) ? -1 : 1);
+
+  if(sub) sub.textContent = proximas.length
+    ? `${proximas.length} clase${proximas.length!==1?'s':''} próxima${proximas.length!==1?'s':''} · ${all.length} en total`
+    : all.length
+    ? 'Sin clases próximas — ' + all.length + ' clase' + (all.length!==1?'s':'') + ' pasada' + (all.length!==1?'s':'')
+    : 'Sin clases agendadas aún';
+
+  if(!all.length){
+    cl.innerHTML = `<div style="text-align:center;padding:48px 20px;color:var(--muted);">
+      <div style="font-size:32px;margin-bottom:12px;">📅</div>
+      <p style="font-family:var(--serif);font-size:18px;">No hay clases agendadas aún.</p>
+      <p style="font-size:13px;margin-top:6px;">Usa <strong>+ nueva clase</strong> para crear una con Google Meet automático.</p>
+    </div>`;
+    return;
+  }
+
+  let html = '';
+  if(proximas.length){
+    html += `<p style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);padding:0 0 10px;">Próximas</p>`;
+    html += proximas.map(c => _classCard(c, false)).join('');
+  }
+  if(pasadas.length){
+    html += `<p style="font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:${proximas.length?'22px':0} 0 10px;">Pasadas</p>`;
+    html += pasadas.map(c => _classCard(c, true)).join('');
+  }
+  cl.innerHTML = html;
 }
 
 function _renderMClasses(){
   const cl = document.getElementById('mClassList');
   if(!cl) return;
-  cl.innerHTML = CLASSES.map(c=>`
-    <div class="class-card">
-      <div class="class-time"><div class="class-time-h">${c.time}</div><div class="class-time-d">${c.day} · ${c.dur}m</div></div>
-      <div class="class-info"><h4>${c.name}</h4><p><span>${c.group}</span><span>· ${c.mode}</span></p></div>
-      <div class="class-acts"><button class="actbtn primary">pase de lista</button><button class="actbtn">editar</button></div>
+  if(_classesUnsub){ _classesUnsub(); _classesUnsub = null; }
+  if(_classRerenderTimer){ clearInterval(_classRerenderTimer); _classRerenderTimer = null; }
+  cl.innerHTML = '<p style="text-align:center;color:var(--muted);padding:28px;font-size:13px;">Cargando clases…</p>';
+  _classesUnsub = db.collection('clases')
+    .orderBy('creadoEn','desc')
+    .onSnapshot(snap => {
+      _lastAllClases = snap.docs.map(d => ({id:d.id, ...d.data()}));
+      _updateMDashStats(_lastAllClases);
+      _paintClassList();
+      // Timer: re-clasifica próximas/pasadas cada minuto según el reloj real
+      if(!_classRerenderTimer){
+        _classRerenderTimer = setInterval(() => {
+          _paintClassList();
+          _updateMDashStats(_lastAllClases);
+        }, 60_000);
+      }
+    }, err => {
+      cl.innerHTML = `<p style="color:var(--terra);padding:20px;font-size:13px;">Error al cargar clases: ${escHtml(err.message)}</p>`;
+    });
+}
+
+function _classCard(c, past){
+  const dt     = new Date(`${c.fecha}T${c.horaInicio}:00`);
+  const dayStr = isNaN(dt) ? (c.fecha||'') :
+    dt.toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
+  const timeStr = c.horaInicio || '';
+  const durStr  = c.duracionMin ? c.duracionMin + ' min' : '';
+  const names   = (c.alumnos && c.alumnos.length) ? c.alumnos.join(', ')
+                : (c.correosInvitados && c.correosInvitados.length) ? c.correosInvitados.join(', ')
+                : 'Sin alumnos asignados';
+  const opacity = past ? 'opacity:.5;' : '';
+  const badge   = past
+    ? `<span class="pill pill-cream" style="font-size:10px;white-space:nowrap;">pasada</span>`
+    : `<span class="pill pill-sage"  style="font-size:10px;white-space:nowrap;">próxima</span>`;
+  const meetBtn = c.meetLink
+    ? `<a class="actbtn primary" href="${escHtml(c.meetLink)}" target="_blank" rel="noopener" style="text-decoration:none;">Meet →</a>`
+    : '';
+  return `<div class="class-card" style="${opacity}">
+    <div class="class-time">
+      <div class="class-time-h">${escHtml(timeStr)}</div>
+      <div class="class-time-d">${escHtml(dayStr)}${durStr?' · '+escHtml(durStr):''}</div>
     </div>
-  `).join('');
+    <div class="class-info">
+      <h4>${escHtml(c.titulo||'Clase sin título')}</h4>
+      <p>
+        <span title="Alumnos">${escHtml(names)}</span>
+        ${c.descripcion ? `<span>· ${escHtml(c.descripcion)}</span>` : ''}
+      </p>
+    </div>
+    <div class="class-acts">
+      ${meetBtn}
+      ${badge}
+    </div>
+  </div>`;
 }
 
 /* ═══════════════════ Chat compartido */
@@ -3243,10 +3993,21 @@ function _renderChatMsgs(boxId, docs, myRole){
 
 function openMChat(studentUid, studentName, el){
   document.querySelectorAll('#maestro-mensajes .conv').forEach(c=>c.classList.remove('active'));
-  if(el) el.classList.add('active');
+  // Buscar el conv por uid si no se pasó el elemento directamente
+  const convEl = el || document.getElementById('conv_'+studentUid);
+  if(convEl) convEl.classList.add('active');
   activeMChat = {uid:studentUid, nombre:studentName};
   document.getElementById('mChatName').textContent = studentName;
   document.getElementById('mChatHdr').firstElementChild.textContent = (studentName||'?')[0].toUpperCase();
+
+  // Marcar como visto: guardar timestamp actual → el dot solo vuelve si llega mensaje NUEVO
+  const hadDot = document.getElementById('dot_'+studentUid)?.style.display !== 'none'
+                 && document.getElementById('dot_'+studentUid)?.style.display !== '';
+  _lastOpenedAt[studentUid] = Date.now();
+  const dot = document.getElementById('dot_'+studentUid);
+  if(dot && dot.style.display !== 'none'){ dot.style.display = 'none'; }
+  if(hadDot){ _unreadCount = Math.max(0, _unreadCount - 1); _setBadge('mBadgeMensajes', _unreadCount); }
+
   if(_chatUnsubMaestro) _chatUnsubMaestro();
   _chatUnsubMaestro = db.collection('chats').doc(studentUid).collection('mensajes')
     .orderBy('fecha').limit(100)
@@ -3254,7 +4015,9 @@ function openMChat(studentUid, studentName, el){
       _renderChatMsgs('mChatMsgs', snap.docs, 'maestro');
       const last = snap.docs[snap.docs.length-1]?.data();
       const prev = document.getElementById('mprev_'+studentUid);
-      if(prev && last) prev.textContent = last.texto.substring(0,40);
+      if(prev && last) prev.textContent = (last.de==='alumno'?'':'↩ ') + last.texto.substring(0,38);
+      // Actualizar timestamp: este chat está abierto, así que marcarlo como leído ahora
+      _lastOpenedAt[studentUid] = Date.now();
     });
 }
 
