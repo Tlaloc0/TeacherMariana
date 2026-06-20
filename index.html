@@ -1293,6 +1293,165 @@ img{display:block;max-width:100%;}
 }
 
 /* ═══════════════════════════════════════════════════════════
+   ENGLISH COACH — portal alumno
+═══════════════════════════════════════════════════════════ */
+.coach-stage{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:26px;padding:44px 24px 36px;min-height:calc(100vh - 220px);
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,var(--cream) 0%,var(--paper) 100%);
+}
+.coach-stage::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 65% 50% at 50% 28%,rgba(47,90,61,.07) 0%,transparent 70%);
+}
+.coach-av-wrap{
+  position:relative;z-index:2;
+  filter:drop-shadow(0 22px 52px rgba(47,90,61,.18));
+  animation:coachFloat 3.8s ease-in-out infinite;
+}
+.coach-av-wrap svg{width:248px;height:294px;overflow:visible;}
+@keyframes coachFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.coach-status{
+  font-family:var(--serif);font-size:20px;font-style:italic;color:var(--ink-2);
+  text-align:center;min-height:30px;letter-spacing:-.01em;
+  transition:opacity .3s;position:relative;z-index:2;
+}
+.coach-controls{display:flex;gap:12px;align-items:center;position:relative;z-index:2;}
+.coach-bigbtn{
+  background:var(--sage);color:var(--paper);border:none;border-radius:999px;
+  padding:14px 34px;font-size:15px;font-weight:600;font-family:var(--sans);
+  cursor:pointer;transition:all .25s ease;
+  box-shadow:0 4px 22px rgba(47,90,61,.28);position:relative;overflow:hidden;
+}
+.coach-bigbtn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 60%);pointer-events:none;}
+.coach-bigbtn:hover{background:var(--sage-2);transform:translateY(-2px);box-shadow:0 8px 30px rgba(47,90,61,.36);}
+.coach-bigbtn:active{transform:translateY(-1px);}
+.coach-bigbtn.stop{background:var(--terra);box-shadow:0 4px 20px rgba(198,106,78,.3);}
+.coach-bigbtn.stop:hover{background:#b85e40;box-shadow:0 8px 28px rgba(198,106,78,.4);}
+.coach-lvl-strip{display:flex;align-items:center;gap:8px;position:relative;z-index:2;}
+.coach-lvl-btn{
+  padding:5px 14px;border-radius:999px;font-size:12px;font-family:var(--sans);
+  font-weight:500;border:1px solid var(--line);background:var(--paper);color:var(--muted);
+  cursor:pointer;transition:all .15s;
+}
+.coach-lvl-btn:hover{border-color:var(--sage);color:var(--sage);}
+.coach-lvl-btn.active{background:var(--sage);color:var(--paper);border-color:var(--sage);}
+/* chat panel */
+.coach-chatpanel{
+  position:absolute;top:0;right:0;bottom:0;width:390px;max-width:92%;
+  background:var(--paper);border-left:1px solid var(--line);
+  display:flex;flex-direction:column;
+  transform:translateX(105%);transition:transform .35s cubic-bezier(.16,1,.3,1);
+  z-index:30;box-shadow:-14px 0 40px rgba(28,28,26,.10);
+}
+.coach-chatpanel.open{transform:translateX(0);}
+.coach-chatpanel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-bottom:1px solid var(--line);
+  font-family:var(--serif);font-size:17px;letter-spacing:-.01em;
+}
+#coachChat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--cream);}
+#coachChat::-webkit-scrollbar{width:5px;}
+#coachChat::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
+.cmsg{
+  max-width:84%;padding:11px 15px;border-radius:16px;
+  line-height:1.55;font-size:14px;white-space:pre-wrap;word-wrap:break-word;
+  animation:cMsgIn .25s ease;
+}
+@keyframes cMsgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cmsg.user{align-self:flex-end;background:var(--sage);color:var(--paper);border-bottom-right-radius:4px;}
+.cmsg.bot{align-self:flex-start;background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink);}
+.cmsg-spk{cursor:pointer;color:var(--sage);font-size:12px;margin-left:7px;display:inline-block;transition:transform .15s;}
+.cmsg-spk:hover{transform:scale(1.2);}
+.ccorr{
+  align-self:flex-start;max-width:84%;
+  background:rgba(47,90,61,.07);border:1px solid rgba(47,90,61,.18);
+  border-radius:12px;padding:12px 15px;font-size:13px;animation:cMsgIn .25s ease;
+}
+.ccorr h4{margin:0 0 8px;font-family:var(--mono);font-size:10px;color:var(--sage);text-transform:uppercase;letter-spacing:.1em;}
+.ccorr-item{padding:5px 0;border-top:1px solid rgba(47,90,61,.12);}
+.ccorr-item:first-of-type{border-top:none;}
+.ccorr-wrong{color:var(--terra);text-decoration:line-through;font-weight:500;}
+.ccorr-right{color:var(--sage);font-weight:700;}
+.ccorr-expl{color:var(--muted);font-size:12px;margin-top:2px;}
+.coach-composer{display:flex;gap:10px;padding:12px 16px;border-top:1px solid var(--line);align-items:center;background:var(--paper);}
+.coach-composer input[type=text]{
+  flex:1;background:var(--cream);border:1px solid var(--line);color:var(--ink);
+  border-radius:999px;padding:10px 16px;font-size:14px;font-family:var(--sans);
+  outline:none;transition:border-color .2s;
+}
+.coach-composer input[type=text]:focus{border-color:var(--sage);}
+.coach-send-btn{
+  width:36px;height:36px;border-radius:50%;background:var(--sage);color:var(--paper);
+  border:none;cursor:pointer;display:grid;place-items:center;font-size:15px;
+  transition:background .15s;flex-shrink:0;
+}
+.coach-send-btn:hover{background:var(--sage-2);}
+/* writing mode */
+.coach-write-area{width:100%;max-width:700px;display:flex;flex-direction:column;gap:14px;padding:0 0 48px;}
+.coach-write-area textarea{
+  width:100%;min-height:150px;background:var(--paper);border:1px solid var(--line);
+  color:var(--ink);border-radius:16px;padding:16px;font-size:15px;line-height:1.6;
+  resize:vertical;outline:none;font-family:var(--sans);transition:border-color .2s;
+}
+.coach-write-area textarea:focus{border-color:var(--sage);}
+.coach-rcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;animation:cMsgIn .3s ease;}
+.coach-rcard h3{margin:0 0 10px;font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;}
+.coach-mode-bar{display:flex;gap:6px;margin-bottom:22px;position:relative;z-index:2;}
+.coach-mode-btn{
+  padding:7px 16px;border-radius:999px;font-size:13px;font-family:var(--sans);
+  font-weight:500;color:var(--muted);border:1px solid var(--line);
+  background:var(--paper);cursor:pointer;transition:all .15s;
+}
+.coach-mode-btn:hover{color:var(--ink);}
+.coach-mode-btn.active{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+/* API key banner */
+.coach-apikey-banner{
+  background:rgba(198,106,78,.08);border:1px solid rgba(198,106,78,.22);
+  border-radius:14px;padding:13px 18px;
+  display:none;align-items:center;gap:12px;
+  font-size:13px;color:var(--ink-2);position:relative;z-index:2;
+  max-width:520px;width:100%;flex-wrap:wrap;
+}
+.coach-apikey-banner strong{color:var(--terra);}
+/* avatar CSS state machine */
+.av-think{display:none;}
+.av-rings{opacity:0;transition:opacity .4s;}
+.av-eyes-happy{display:none;}
+.av-cheeks{opacity:0;transition:opacity .5s;}
+.av-m-smile,.av-m-frown,.av-m-open,.av-m-small{display:none;}
+[data-coach-state="idle"] .av-m-smile{display:block;}
+[data-coach-state="listening"] .av-rings{opacity:1;}
+[data-coach-state="listening"] .av-m-small{display:block;}
+[data-coach-state="thinking"] .av-think{display:block;}
+[data-coach-state="thinking"] .av-m-small{display:block;}
+[data-coach-state="speaking"] .av-m-open{display:block;}
+[data-coach-emotion="happy"] .av-eyes-happy{display:block!important;}
+[data-coach-emotion="happy"] .av-eyes-normal{display:none!important;}
+[data-coach-emotion="happy"] .av-cheeks{opacity:1;}
+[data-coach-emotion="concerned"] .av-m-frown{display:block;}
+[data-coach-emotion="concerned"] .av-m-smile{display:none!important;}
+[data-coach-emotion="concerned"] .av-brow-l{transform:rotate(6deg);transform-origin:right center;}
+[data-coach-emotion="concerned"] .av-brow-r{transform:rotate(-6deg);transform-origin:left center;}
+.av-ring{fill:none;stroke:#2f5a3d;stroke-width:1.8;opacity:0;animation:avRingPulse 2s ease-out infinite;transform-origin:120px 116px;}
+.av-ring2{animation-delay:.65s;}
+.av-ring3{animation-delay:1.3s;}
+@keyframes avRingPulse{0%{opacity:.5;transform:scale(.88)}100%{opacity:0;transform:scale(1.16)}}
+.av-m-open{animation:avSpeak .28s ease-in-out infinite alternate;transform-origin:center;}
+@keyframes avSpeak{from{transform:scaleY(.5)}to{transform:scaleY(1)}}
+.av-eyes-normal{animation:avBlink 5s ease-in-out infinite;transform-origin:center;}
+@keyframes avBlink{0%,88%,100%{transform:scaleY(1)}92%{transform:scaleY(.05)}}
+/* aesthetic micro improvements */
+.pstat{transition:box-shadow .2s,transform .2s;}
+.pstat:hover{box-shadow:0 4px 18px rgba(47,90,61,.1);transform:translateY(-2px);}
+.pcard{transition:box-shadow .2s;}
+.pcard:hover{box-shadow:0 2px 14px rgba(28,28,26,.07);}
+.pp-tab{transition:all .18s;}
+.feed-item{transition:background .15s;border-radius:10px;padding:10px 6px;}
+.feed-item:hover{background:var(--cream-2);}
+
+/* ═══════════════════════════════════════════════════════════
    MOBILE MENU
 ═══════════════════════════════════════════════════════════ */
 .mobile-menu{
@@ -1914,7 +2073,7 @@ img{display:block;max-width:100%;}
   <div class="foot-col">
     <h4>Contacto</h4>
     <ul>
-      <li><a>hola@teachermariana.mx</a></li>
+      <li><a><span class="__cf_email__" data-cfemail="523a3d3e3312263733313a37203f33203b333c337c3f2a">[email&#160;protected]</span></a></li>
       <li><a>+52 669 123 4567</a></li>
       <li><a>Av. del Mar 1234, Mazatlán</a></li>
       <li><a href="#" onclick="openLogin();return false;">Portal de alumnos →</a></li>
@@ -1952,6 +2111,7 @@ img{display:block;max-width:100%;}
       <button class="pp-tab" onclick="portalTab('alumno','material',this)">Material</button>
       <button class="pp-tab" onclick="portalTab('alumno','califs',this)">Calificaciones</button>
       <button class="pp-tab" onclick="portalTab('alumno','mensajes',this);_clearAMsgBadge()">Mensajes <span class="pp-badge" id="aBadgeMensajes" style="display:none;">0</span></button>
+      <button class="pp-tab" onclick="portalTab('alumno','coach',this);initCoach()">English Coach</button>
     </div>
     <div class="portal-user">
       <div class="portal-av" id="aPortalAv">?</div>
@@ -2087,6 +2247,141 @@ img{display:block;max-width:100%;}
             <input class="chat-input" id="aChatInp" placeholder="Escribe un mensaje…" onkeydown="if(event.key==='Enter')sendAMsg()">
             <button class="chat-send" onclick="sendAMsg()" aria-label="Enviar">↑</button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALUMNO · ENGLISH COACH -->
+    <div class="pp-panel" id="alumno-coach">
+      <div class="pp-head" style="margin-bottom:14px;">
+        <h1>English <em>Coach</em></h1>
+        <p>Practica conversación con Mariana y recibe correcciones en tiempo real.</p>
+      </div>
+      <div class="coach-mode-bar">
+        <button class="coach-mode-btn active" id="coachModeConv" onclick="setCoachMode('conv')">💬 Conversación</button>
+        <button class="coach-mode-btn" id="coachModeWrite" onclick="setCoachMode('write')">✍️ Escritura</button>
+      </div>
+
+      <!-- CONV -->
+      <div id="coachConvMode" class="coach-stage" data-coach-state="idle" data-coach-emotion="neutral">
+        <div class="coach-av-wrap">
+          <svg viewBox="0 0 240 285" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cSkinG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2c6"/><stop offset="1" stop-color="#f0c19a"/></linearGradient>
+              <linearGradient id="cSkinS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1c29d"/><stop offset="1" stop-color="#e2a87e"/></linearGradient>
+              <linearGradient id="cHairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3e2b"/><stop offset="1" stop-color="#382414"/></linearGradient>
+              <linearGradient id="cBlazerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#343c49"/><stop offset="1" stop-color="#1d232e"/></linearGradient>
+            </defs>
+            <g class="av-rings">
+              <circle class="av-ring" cx="120" cy="116" r="92"/>
+              <circle class="av-ring av-ring2" cx="120" cy="116" r="92"/>
+              <circle class="av-ring av-ring3" cx="120" cy="116" r="92"/>
+            </g>
+            <path d="M46,118 C46,52 80,36 120,36 C160,36 194,52 194,118 C194,168 192,205 186,232 L54,232 C48,205 46,168 46,118 Z" fill="url(#cHairG)"/>
+            <path d="M74,72 C68,112 69,165 78,214" fill="none" stroke="rgba(128,92,62,.28)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M166,72 C172,112 171,165 162,214" fill="none" stroke="rgba(128,92,62,.22)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M104,150 L136,150 L139,198 L101,198 Z" fill="url(#cSkinS)"/>
+            <ellipse cx="120" cy="153" rx="23" ry="7" fill="rgba(184,124,88,.22)"/>
+            <path d="M84,206 L120,196 L156,206 L170,285 L70,285 Z" fill="#eef1f4"/>
+            <path d="M120,198 C150,206 176,214 198,232 L214,285 L150,285 L132,216 Z" fill="url(#cBlazerG)"/>
+            <path d="M120,198 C90,206 64,214 42,232 L26,285 L90,285 L108,216 Z" fill="url(#cBlazerG)"/>
+            <path d="M109,208 Q120,228 131,208" fill="none" stroke="#d6b25e" stroke-width="2.2"/>
+            <circle cx="120" cy="226" r="3.2" fill="#e7c878"/>
+            <ellipse cx="71" cy="120" rx="8" ry="12" fill="url(#cSkinS)"/>
+            <ellipse cx="169" cy="120" rx="8" ry="12" fill="url(#cSkinS)"/>
+            <ellipse cx="120" cy="112" rx="50" ry="57" fill="url(#cSkinG)"/>
+            <path d="M120,166 C104,166 92,158 86,146 C100,160 140,160 154,146 C148,158 136,166 120,166 Z" fill="rgba(214,152,112,.12)"/>
+            <g class="av-cheeks">
+              <ellipse cx="92" cy="132" rx="11" ry="7" fill="#ff9d8a" opacity=".65"/>
+              <ellipse cx="148" cy="132" rx="11" ry="7" fill="#ff9d8a" opacity=".65"/>
+            </g>
+            <path class="av-brow av-brow-l" d="M82,97 Q97,89 112,96" fill="none" stroke="#5b3f29" stroke-width="4.5" stroke-linecap="round"/>
+            <path class="av-brow av-brow-r" d="M128,96 Q143,89 158,97" fill="none" stroke="#5b3f29" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="av-eyes-normal">
+              <ellipse cx="98" cy="111" rx="12.5" ry="14" fill="#fff"/>
+              <ellipse cx="142" cy="111" rx="12.5" ry="14" fill="#fff"/>
+              <g class="av-pupils">
+                <circle cx="99" cy="113" r="7" fill="#3a2a22"/>
+                <circle cx="96.5" cy="110" r="2.5" fill="#fff"/>
+                <circle cx="143" cy="113" r="7" fill="#3a2a22"/>
+                <circle cx="140.5" cy="110" r="2.5" fill="#fff"/>
+              </g>
+            </g>
+            <g class="av-eyes-happy" fill="none" stroke="#3a2a22" stroke-width="5" stroke-linecap="round">
+              <path d="M86,114 Q98,103 110,114"/>
+              <path d="M130,114 Q142,103 154,114"/>
+            </g>
+            <g fill="none" stroke="#2e2a2c" stroke-width="3.5" opacity=".9">
+              <circle cx="98" cy="112" r="21"/>
+              <circle cx="142" cy="112" r="21"/>
+              <path d="M117,108 Q120,104 123,108"/>
+              <path d="M77,107 L65,103"/>
+              <path d="M163,107 L175,103"/>
+            </g>
+            <path d="M86,104 Q92,100 100,102" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M120,118 L116,133 Q120,137 124,133 Z" fill="rgba(205,150,112,.5)"/>
+            <g class="av-mouth">
+              <path class="av-m-smile" d="M103,142 Q120,159 137,142 Q120,150 103,142 Z" fill="#c9756f"/>
+              <path class="av-m-frown" d="M106,153 Q120,142 134,153" fill="none" stroke="#c2685f" stroke-width="4.5" stroke-linecap="round"/>
+              <rect class="av-m-small" x="111" y="144" width="18" height="5" rx="2.5" fill="#c9756f"/>
+              <g class="av-m-open">
+                <ellipse cx="120" cy="149" rx="11" ry="9" fill="#9c453c"/>
+                <ellipse cx="120" cy="154" rx="7" ry="4" fill="#e98a7e"/>
+              </g>
+            </g>
+            <path d="M120,44 C98,45 76,58 66,96 C60,140 62,192 70,236 L98,236 C90,196 80,150 74,120 C72,108 70,100 70,96 C70,80 92,58 120,52 Z" fill="#4a2f17"/>
+            <path d="M120,44 C142,45 164,58 174,96 C180,140 178,192 170,236 L142,236 C150,196 160,150 166,120 C168,108 170,100 170,96 C170,80 148,58 120,52 Z" fill="#4a2f17"/>
+            <g class="av-think">
+              <circle cx="180" cy="52" r="17" fill="#fbf8f1" stroke="#e1e8ed" stroke-width="1.5"/>
+              <circle cx="173" cy="52" r="2.5" fill="#9aa3b0"/>
+              <circle cx="180" cy="52" r="2.5" fill="#9aa3b0"/>
+              <circle cx="187" cy="52" r="2.5" fill="#9aa3b0"/>
+              <circle cx="172" cy="68" r="5" fill="#fbf8f1" stroke="#e1e8ed" stroke-width="1.5"/>
+              <circle cx="165" cy="78" r="3" fill="#fbf8f1" stroke="#e1e8ed" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+
+        <div id="coachStatus" class="coach-status"><em>Presiona Empezar y habla en inglés</em></div>
+
+        <div class="coach-controls">
+          <button class="coach-bigbtn" id="coachStartBtn">▶ Empezar</button>
+          <button class="btn btn-ghost" onclick="document.getElementById('coachChatPanel').classList.toggle('open')">💬 Chat</button>
+        </div>
+
+        <div class="coach-lvl-strip">
+          <span class="eyebrow solo" style="margin-bottom:0;font-size:10px;">Nivel</span>
+          <button class="coach-lvl-btn" data-level="beginner" onclick="setCoachLevel(this)">Principiante</button>
+          <button class="coach-lvl-btn active" data-level="intermediate" onclick="setCoachLevel(this)">Intermedio</button>
+          <button class="coach-lvl-btn" data-level="advanced" onclick="setCoachLevel(this)">Avanzado</button>
+        </div>
+
+        <div class="coach-apikey-banner" id="coachKeyBanner">
+          <span>⚠️ <strong>Sin API key.</strong> Abre el English Coach Standalone y configúrala en Ajustes — se compartirá aquí automáticamente.</span>
+        </div>
+
+        <div class="coach-chatpanel" id="coachChatPanel">
+          <div class="coach-chatpanel-head">
+            <span>Conversación con Mariana</span>
+            <button class="btn btn-ghost" style="padding:6px 10px;font-size:12px;" onclick="document.getElementById('coachChatPanel').classList.remove('open')">✕</button>
+          </div>
+          <div id="coachChat"></div>
+          <div class="coach-composer">
+            <input type="text" id="coachTextInput" placeholder="Escribe en inglés…" />
+            <button class="coach-send-btn" id="coachSendBtn">↑</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WRITE -->
+      <div id="coachWriteMode" style="display:none;">
+        <div class="coach-write-area">
+          <textarea id="coachReadText" placeholder="Write your text in English here…"></textarea>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-sage" id="coachCheckBtn">Corregir texto</button>
+            <button class="btn btn-ghost" id="coachListenBtn">🔊 Escuchar</button>
+          </div>
+          <div id="coachReadResult" style="display:flex;flex-direction:column;gap:12px;"></div>
         </div>
       </div>
     </div>
@@ -2461,7 +2756,7 @@ img{display:block;max-width:100%;}
 </div>
 
 <!-- Firebase CDN -->
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
@@ -4019,6 +4314,163 @@ function openMChat(studentUid, studentName, el){
       // Actualizar timestamp: este chat está abierto, así que marcarlo como leído ahora
       _lastOpenedAt[studentUid] = Date.now();
     });
+}
+
+/* ═══════════════════ English Coach — portal alumno */
+let _coachInited=false,_coachHands=false;
+let _coachState='idle',_coachEmotion='neutral';
+let _coachLevel=localStorage.getItem('ec_level')||'intermediate';
+let _coachHistory=[],_coachVoices=[],_coachRec=null;
+const ecS={
+  get prov(){return localStorage.getItem('ec_provider')||'gemini';},
+  get key(){return localStorage.getItem('ec_key')||'';},
+  get model(){return localStorage.getItem('ec_model')||'claude-sonnet-4-6';},
+  get gkey(){return localStorage.getItem('ec_gkey')||'';},
+  get gmodel(){return localStorage.getItem('ec_gmodel')||'gemini-2.5-flash';},
+};
+function initCoach(){
+  if(_coachInited) return;
+  _coachInited=true;
+  _coachCheckKey();
+  const lv=()=>{_coachVoices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));};
+  speechSynthesis.onvoiceschanged=lv; lv();
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){
+    _coachRec=new SR();
+    _coachRec.lang='en-US';_coachRec.interimResults=false;_coachRec.maxAlternatives=1;
+    _coachRec.onresult=e=>coachProcessUser(e.results[0][0].transcript);
+    _coachRec.onend=()=>{if(_coachHands&&_coachState==='listening')setTimeout(coachListen,350);};
+    _coachRec.onerror=e=>{if(e.error==='not-allowed'){_coachHands=false;_coachUpdateBtn();coachSetState('idle','neutral');}}
+  }
+  document.querySelectorAll('.coach-lvl-btn').forEach(b=>b.classList.toggle('active',b.dataset.level===_coachLevel));
+  document.getElementById('coachStartBtn').addEventListener('click',coachStartStop);
+  document.getElementById('coachSendBtn').addEventListener('click',()=>{
+    const v=document.getElementById('coachTextInput').value.trim();
+    document.getElementById('coachTextInput').value=''; coachProcessUser(v);
+  });
+  document.getElementById('coachTextInput').addEventListener('keydown',e=>{
+    if(e.key==='Enter'){const v=e.target.value.trim();e.target.value='';coachProcessUser(v);}
+  });
+  document.getElementById('coachCheckBtn').addEventListener('click',coachCheckText);
+  document.getElementById('coachListenBtn').addEventListener('click',()=>coachSpeak(document.getElementById('coachReadText').value));
+}
+function _coachCheckKey(){
+  const has=ecS.prov==='anthropic'?!!ecS.key:!!ecS.gkey;
+  const b=document.getElementById('coachKeyBanner');
+  if(b) b.style.display=has?'none':'flex';
+}
+function setCoachMode(mode){
+  document.getElementById('coachConvMode').style.display=mode==='conv'?'':'none';
+  document.getElementById('coachWriteMode').style.display=mode==='write'?'':'none';
+  document.getElementById('coachModeConv').classList.toggle('active',mode==='conv');
+  document.getElementById('coachModeWrite').classList.toggle('active',mode==='write');
+}
+function setCoachLevel(btn){
+  document.querySelectorAll('.coach-lvl-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');_coachLevel=btn.dataset.level;
+  localStorage.setItem('ec_level',_coachLevel);
+}
+function coachSetState(state,emotion){
+  _coachState=state;if(emotion!==undefined)_coachEmotion=emotion;
+  const s=document.getElementById('coachConvMode');if(!s)return;
+  s.dataset.coachState=state;s.dataset.coachEmotion=_coachEmotion;
+  const msgs={idle:'<em>Presiona Empezar y habla en inglés</em>',listening:'<em>Te escucho…</em>',thinking:'<em>Pensando…</em>',speaking:'<em>Respondiendo…</em>'};
+  const el=document.getElementById('coachStatus');if(el)el.innerHTML=msgs[state]||'';
+}
+function _coachUpdateBtn(){
+  const b=document.getElementById('coachStartBtn');if(!b)return;
+  b.textContent=_coachHands?'⏸ Detener':'▶ Empezar';
+  b.classList.toggle('stop',_coachHands);
+}
+function coachStartStop(){
+  _coachHands=!_coachHands;_coachUpdateBtn();
+  if(_coachHands){_coachCheckKey();coachListen();}
+  else{try{_coachRec&&_coachRec.stop();}catch(e){}speechSynthesis.cancel();coachSetState('idle','neutral');}
+}
+function coachListen(){
+  if(!_coachRec||!_coachHands)return;
+  coachSetState('listening','neutral');speechSynthesis.cancel();
+  try{_coachRec.start();}catch(e){}
+}
+function coachSpeak(text,onend){
+  if(!text){if(onend)onend();return;}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=_coachVoices[0];if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-US';
+  u.rate=0.95;u.onend=()=>{if(onend)onend();};u.onerror=()=>{if(onend)onend();};
+  speechSynthesis.speak(u);
+}
+function _coachParseJ(t){const m=t.match(/\{[\s\S]*\}/);try{return JSON.parse(m?m[0]:t);}catch(e){return{reply:t,corrections:[]};} }
+async function _coachAI(sys,msgs,json){
+  if(ecS.prov==='anthropic'){
+    if(!ecS.key)throw new Error('Configura tu API key de Claude en el English Coach Standalone');
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'content-type':'application/json','x-api-key':ecS.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:ecS.model,max_tokens:1024,system:sys,messages:msgs})});
+    if(!r.ok)throw new Error('Error API: '+await r.text());
+    const d=await r.json();const t=(d.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
+    return json?_coachParseJ(t):t;
+  }
+  if(!ecS.gkey)throw new Error('Configura tu Gemini API key en el English Coach Standalone (Ajustes)');
+  const body={system_instruction:{parts:[{text:sys}]},contents:msgs.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]})),generationConfig:{temperature:.7}};
+  if(json)body.generationConfig.responseMimeType='application/json';
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${ecS.gmodel}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':ecS.gkey},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('Error API: '+await r.text());
+  const d=await r.json();const t=(((d.candidates||[])[0]||{}).content||{}).parts?.map(p=>p.text).join('')||'';
+  return json?_coachParseJ(t):t;
+}
+function coachAddMsg(text,who){
+  const chat=document.getElementById('coachChat');if(!chat)return;
+  const d=document.createElement('div');d.className='cmsg '+who;d.textContent=text;
+  if(who==='bot'){const spk=document.createElement('span');spk.className='cmsg-spk';spk.textContent='🔊';spk.onclick=()=>coachSpeak(text);d.appendChild(spk);}
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+  document.getElementById('coachChatPanel').classList.add('open');
+}
+function coachAddCorr(items){
+  if(!items||!items.length)return;
+  const chat=document.getElementById('coachChat');if(!chat)return;
+  const d=document.createElement('div');d.className='ccorr';
+  d.innerHTML='<h4>Correcciones</h4>';
+  items.forEach(c=>{const it=document.createElement('div');it.className='ccorr-item';it.innerHTML=`<div><span class="ccorr-wrong">${escHtml(c.original||'')}</span> → <span class="ccorr-right">${escHtml(c.corrected||'')}</span></div><div class="ccorr-expl">${escHtml(c.explanation||'')}</div>`;d.appendChild(it);});
+  chat.appendChild(d);chat.scrollTop=chat.scrollHeight;
+}
+const _coachSys=()=>`You are a friendly English conversation tutor named Mariana. Student level: "${_coachLevel}". Native language: Spanish.
+Check for ANY mistakes (grammar, tenses, word order, prepositions, articles, vocabulary).
+For each mistake: exact wrong fragment, corrected version, SHORT explanation IN SPANISH.
+Respond ONLY with valid JSON: {"reply":"your reply in English","corrections":[{"original":"...","corrected":"...","explanation":"en español"}]}`;
+async function coachProcessUser(text){
+  text=text.trim();if(!text){if(_coachHands)coachListen();return;}
+  coachAddMsg(text,'user');_coachHistory.push({role:'user',content:text});
+  coachSetState('thinking','neutral');
+  try{
+    const out=await _coachAI(_coachSys(),_coachHistory,true);
+    const reply=out.reply||'...';
+    coachAddMsg(reply,'bot');coachAddCorr(out.corrections);
+    _coachHistory.push({role:'assistant',content:reply});
+    const nErr=(out.corrections||[]).length;
+    coachSetState('speaking',nErr?'concerned':'happy');
+    const el=document.getElementById('coachStatus');
+    if(el)el.innerHTML=nErr?`<em>Te corrijo ${nErr} cosita${nErr===1?'':'s'} ✍️</em>`:`<em>¡Perfecto! ✨</em>`;
+    coachSpeak(reply,()=>{coachSetState('idle','neutral');if(_coachHands)coachListen();});
+  }catch(e){
+    coachAddMsg('⚠️ '+e.message,'bot');coachSetState('idle','neutral');if(_coachHands)coachListen();
+  }
+}
+async function coachCheckText(){
+  const text=document.getElementById('coachReadText').value.trim();
+  const box=document.getElementById('coachReadResult');
+  if(!text){box.innerHTML='<p style="color:var(--muted);font-size:14px;">Escribe algo primero.</p>';return;}
+  box.innerHTML='<p style="color:var(--muted);font-size:14px;">Analizando…</p>';
+  const sys=`You are an English writing tutor for a Spanish-speaking ${_coachLevel} student. Correct: grammar, tenses, prepositions, articles, word order, spelling.\nRespond ONLY with valid JSON: {"corrected":"...","errors":[{"original":"...","corrected":"...","explanation":"en español"}],"feedback":"1-2 frases en español"}`;
+  try{
+    const out=await _coachAI(sys,[{role:'user',content:text}],true);
+    let html=`<div class="coach-rcard"><h3>Versión corregida</h3><p style="line-height:1.7;font-size:15px;">${escHtml(out.corrected||'')}</p></div>`;
+    if(out.errors&&out.errors.length){
+      html+='<div class="coach-rcard"><h3>Errores explicados</h3>';
+      out.errors.forEach(c=>{html+=`<div class="ccorr-item"><div><span class="ccorr-wrong">${escHtml(c.original||'')}</span> → <span class="ccorr-right">${escHtml(c.corrected||'')}</span></div><div class="ccorr-expl">${escHtml(c.explanation||'')}</div></div>`;});
+      html+='</div>';
+    }else{html+='<div class="coach-rcard"><h3>Errores</h3><p style="color:var(--muted);font-size:14px;">¡Sin errores! 🎉</p></div>';}
+    if(out.feedback)html+=`<div class="coach-rcard"><h3>Feedback</h3><p style="font-size:14px;color:var(--ink-2);line-height:1.6;">${escHtml(out.feedback)}</p></div>`;
+    box.innerHTML=html;
+  }catch(e){box.innerHTML=`<p style="color:var(--terra);font-size:14px;">⚠️ ${escHtml(e.message)}</p>`;}
 }
 
 function sendMMsg(){
